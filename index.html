@@ -15,7 +15,24 @@
     <meta name="keywords" content="Ape Squad, esports production, The Finals esports, broadcast production, gaming agency">
     <title>Ape Squad | Esports Dominance & Live Production</title>
 
-    <!-- Favicon -->
+    <!-- Search & share preview (Discord, X, etc.) -->
+    <link rel="canonical" href="https://apesquad.org/">
+    <meta property="og:site_name" content="Ape Squad">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://apesquad.org/">
+    <meta property="og:title" content="Ape Squad | Esports Dominance &amp; Live Production">
+    <meta property="og:description" content="Ape Squad - Championship Esports Teams &amp; Premier Live Broadcast Production.">
+    <meta property="og:image" content="https://apesquad.org/images/backgrounds/club.jpg">
+    <meta property="og:image:width" content="2560">
+    <meta property="og:image:height" content="1440">
+    <meta property="og:image:alt" content="Ape Squad">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@apesquadorg">
+    <meta name="twitter:title" content="Ape Squad | Esports Dominance &amp; Live Production">
+    <meta name="twitter:description" content="Ape Squad - Championship Esports Teams &amp; Premier Live Broadcast Production.">
+    <meta name="twitter:image" content="https://apesquad.org/images/backgrounds/club.jpg">
+
+    <!-- Favicons -->
     <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
@@ -32,7 +49,102 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2026121002">
+
+    <!-- TGM26 PHOTO SECTION -->
+    <style>
+        .tgm-photos-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .tgm-photo {
+            position: relative;
+            display: block;
+            aspect-ratio: 2 / 3;
+            border-radius: 6px;
+            overflow: hidden;
+            background: var(--surface-card);
+            color: var(--pure-white);
+        }
+
+        .tgm-photo.is-feature {
+            grid-column: span 2;
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+
+        .tgm-photo img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .tgm-photo span {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 2.2rem 0.75rem 0.6rem 0.75rem;
+            font-family: var(--font-headline);
+            font-size: 0.95rem;
+            letter-spacing: 0.06em;
+            line-height: 1;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, transparent 0%, rgba(7, 7, 9, 0.82) 100%);
+        }
+
+        .tgm-photo.is-feature span {
+            font-size: clamp(1.3rem, 2vw, 1.8rem);
+            padding: 4rem 1.1rem 0.95rem 1.1rem;
+        }
+
+        .tgm-photo::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            border: 2px solid transparent;
+            transition: border-color 0.2s ease;
+            pointer-events: none;
+        }
+
+        .tgm-photo:hover,
+        .tgm-photo:focus-visible { color: var(--pure-white); text-shadow: none; outline: none; }
+        .tgm-photo:hover img { transform: scale(1.04); }
+        .tgm-photo:hover::after { border-color: var(--jersey-orange); }
+        .tgm-photo:focus-visible::after { border-color: var(--pure-white); }
+
+        .tgm-photos-cta {
+            display: flex;
+            justify-content: center;
+            margin-top: 2.5rem;
+        }
+
+        /* Tablet: feature + 4 photos */
+        @media (max-width: 1000px) {
+            .tgm-photos-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .tgm-photo:nth-child(n+6) { display: none; }
+        }
+
+        /* Phone: feature + 4 photos, two across */
+        @media (max-width: 600px) {
+            .tgm-photos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+            .tgm-photo.is-feature { grid-row: auto; aspect-ratio: 2 / 3; }
+            .tgm-photo span { font-size: 0.85rem; padding: 1.8rem 0.6rem 0.5rem 0.6rem; }
+            .tgm-photo.is-feature span { font-size: 1.4rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .tgm-photo img { transition: none; }
+            .tgm-photo:hover img { transform: none; }
+        }
+    </style>
 </head>
 <body>
 
@@ -93,7 +205,7 @@
                     <div class="merch-hero-card">
                         <span class="merch-badge badge-sunset">OFFICIAL KIT</span>
                         <div class="merch-hero-img">
-                            <img src="merch/images/jersey-tgm26.png" alt="Ape Squad Official Jersey">
+                            <img src="merch/images/jersey-tgm26.webp" alt="Ape Squad Official Jersey">
                         </div>
                         <div class="merch-hero-info">
                             <span class="merch-sub">Sunset Jersey</span>
@@ -113,7 +225,7 @@
                             
                             <div class="bundle-layout">
                                 <div class="bundle-stage">
-                                    <img src="images/esports/bundle26.png" alt="Ape Squad In-Game Bundle" class="bundle-img" onerror="this.style.display='none'">
+                                    <img src="images/esports/bundle26.webp" alt="Ape Squad In-Game Bundle" class="bundle-img" onerror="this.style.display='none'">
                                     <div class="pedestal-line"></div>
                                 </div>
 
@@ -133,7 +245,7 @@
                             <!-- Product 1: Hoodie -->
                             <a href="https://apesquadshop.org/products/tagged-up-hoodie" class="mini-merch-card">
                                 <div class="mini-img-wrap">
-                                    <img src="merch/images/hoodie.png" alt="Arena Hoodie" class="mini-photo" onerror="this.src='https://placehold.co/300x300/18181c/ff6f24?text=Hoodie'">
+                                    <img src="merch/images/hoodie.webp" alt="Arena Hoodie" class="mini-photo" onerror="this.src='https://placehold.co/300x300/18181c/ff6f24?text=Hoodie'">
                                 </div>
                                 <div class="mini-info">
                                     <div class="mini-info-text">
@@ -147,7 +259,7 @@
                             <!-- Product 2: Snapback -->
                             <a href="https://apesquadshop.org/products/banana-dad-cap" class="mini-merch-card">
                                 <div class="mini-img-wrap">
-                                    <img src="merch/images/hat.png" alt="Sunset Snapback" class="mini-photo" onerror="this.src='https://placehold.co/300x300/18181c/d9277f?text=Cap'">
+                                    <img src="merch/images/hat.webp" alt="Sunset Snapback" class="mini-photo" onerror="this.src='https://placehold.co/300x300/18181c/d9277f?text=Cap'">
                                 </div>
                                 <div class="mini-info">
                                     <div class="mini-info-text">
@@ -164,7 +276,65 @@
         </section>
 
         <!-- ========================================= -->
-        <!-- 3. PRODUCTION & ESPORTS (SOLID OVERLAY)   -->
+        <!-- 3. TGM26 PHOTOS                           -->
+        <!-- Each photo opens in the TGM26 gallery.    -->
+        <!-- ========================================= -->
+        <section id="tgm-photos" class="content-curtain">
+            <div class="container">
+                <div class="compact-header">
+                    <span class="eyebrow">THE GRAND MAJOR 2026</span>
+                    <p>Player portraits and stage moments from TGM26.</p>
+                </div>
+
+                <div class="tgm-photos-grid">
+                    <a class="tgm-photo is-feature" href="/gallery/tgm26#hotcrossbuns2">
+                        <img src="/images/tgm26/web/hotcrossbuns2-480.webp" srcset="/images/tgm26/web/hotcrossbuns2-480.webp 480w, /images/tgm26/web/hotcrossbuns2-960.webp 960w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 34vw" width="2832" height="4240" alt="HotCrossBuns at The Grand Major 2026" loading="lazy" decoding="async">
+                        <span>HotCrossBuns</span>
+                    </a>
+                    <a class="tgm-photo" href="/gallery/tgm26#stn2">
+                        <img src="/images/tgm26/web/stn2-480.webp" srcset="/images/tgm26/web/stn2-480.webp 480w, /images/tgm26/web/stn2-960.webp 960w" sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 17vw" width="2832" height="4240" alt="STN at The Grand Major 2026" loading="lazy" decoding="async">
+                        <span>STN</span>
+                    </a>
+                    <a class="tgm-photo" href="/gallery/tgm26#embarkcaroline3">
+                        <img src="/images/tgm26/web/embarkcaroline3-480.webp" srcset="/images/tgm26/web/embarkcaroline3-480.webp 480w, /images/tgm26/web/embarkcaroline3-960.webp 960w" sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 17vw" width="2832" height="4240" alt="Caroline (Embark) at The Grand Major 2026" loading="lazy" decoding="async">
+                        <span>Caroline (Embark)</span>
+                    </a>
+                    <a class="tgm-photo" href="/gallery/tgm26#tonyquartz2">
+                        <img src="/images/tgm26/web/tonyquartz2-480.webp" srcset="/images/tgm26/web/tonyquartz2-480.webp 480w, /images/tgm26/web/tonyquartz2-960.webp 960w" sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 17vw" width="2832" height="4240" alt="TonyQuartz at The Grand Major 2026" loading="lazy" decoding="async">
+                        <span>TonyQuartz</span>
+                    </a>
+                    <a class="tgm-photo" href="/gallery/tgm26#lamp">
+                        <img src="/images/tgm26/web/lamp-480.webp" srcset="/images/tgm26/web/lamp-480.webp 480w, /images/tgm26/web/lamp-960.webp 960w" sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 17vw" width="2832" height="4240" alt="Lamp at The Grand Major 2026" loading="lazy" decoding="async">
+                        <span>Lamp</span>
+                    </a>
+                    <a class="tgm-photo" href="/gallery/tgm26#etelco">
+                        <img src="/images/tgm26/web/etelco-480.webp" srcset="/images/tgm26/web/etelco-480.webp 480w, /images/tgm26/web/etelco-960.webp 960w" sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 17vw" width="2832" height="4240" alt="Etelco at The Grand Major 2026" loading="lazy" decoding="async">
+                        <span>Etelco</span>
+                    </a>
+                    <a class="tgm-photo" href="/gallery/tgm26#aquaz2">
+                        <img src="/images/tgm26/web/aquaz2-480.webp" srcset="/images/tgm26/web/aquaz2-480.webp 480w, /images/tgm26/web/aquaz2-960.webp 960w" sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 17vw" width="2832" height="4240" alt="Aquaz at The Grand Major 2026" loading="lazy" decoding="async">
+                        <span>Aquaz</span>
+                    </a>
+                    <a class="tgm-photo" href="/gallery/tgm26#notbubba">
+                        <img src="/images/tgm26/web/notbubba-480.webp" srcset="/images/tgm26/web/notbubba-480.webp 480w, /images/tgm26/web/notbubba-960.webp 960w" sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 17vw" width="2832" height="4240" alt="NotBubba at The Grand Major 2026" loading="lazy" decoding="async">
+                        <span>NotBubba</span>
+                    </a>
+                    <a class="tgm-photo" href="/gallery/tgm26#swako">
+                        <img src="/images/tgm26/web/swako-480.webp" srcset="/images/tgm26/web/swako-480.webp 480w, /images/tgm26/web/swako-960.webp 960w" sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 17vw" width="2832" height="4240" alt="Swako at The Grand Major 2026" loading="lazy" decoding="async">
+                        <span>Swako</span>
+                    </a>
+                </div>
+
+                <div class="tgm-photos-cta">
+                    <a href="/gallery/tgm26" class="btn btn-secondary">
+                        View all 57 photos <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- 4. PRODUCTION & ESPORTS (SOLID OVERLAY)   -->
         <!-- ========================================= -->
         <section id="production" class="content-curtain section-alt">
             <div class="container">

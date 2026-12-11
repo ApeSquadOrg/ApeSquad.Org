@@ -1514,3 +1514,56 @@ html {
         text-align: center;
     }
 }
+
+/* ==========================================================================
+   NAVBAR: TIGHTER SPACING ON SMALL LAPTOPS (keeps all 7 links on one line)
+   ========================================================================== */
+@media (min-width: 992px) and (max-width: 1280px) {
+    header.navbar { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .nav-links { gap: 1.35rem; }
+    .nav-links a { font-size: 0.92rem; letter-spacing: 1.5px; white-space: nowrap; }
+    header .social-links { gap: 0.9rem; }
+}
+
+/* ==========================================================================
+   PHONE POLISH
+   ========================================================================== */
+@media (max-width: 600px) {
+    /* Stats: 2 x 2 scoreboard instead of one tall stack */
+    .compact-stats-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        padding: 0;
+    }
+    .c-stat,
+    .c-stat:last-child {
+        padding: 1.4rem 0.75rem;
+        border-right: 2px solid rgba(0, 0, 0, 0.1);
+        border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+    }
+    .c-stat:nth-child(2n) { border-right: none; }
+    .c-stat:nth-last-child(-n+2) { border-bottom: none; }
+    .c-num { font-size: 2.9rem; }
+    .c-lbl { font-size: 0.75rem; letter-spacing: 1px; }
+
+    /* Footer links: even two-column grid */
+    .footer-section.links ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem 1.5rem;
+    }
+}
+
+/* ==========================================================================
+   HERO FIT ON SHORTER SCREENS (e.g. MacBook browser windows)
+   The title graphic shrinks with the window height so the badge and buttons
+   always fit inside the hero, with breathing room above the next section.
+   ========================================================================== */
+#hero {
+    padding-bottom: clamp(2.5rem, 7vh, 4.5rem);
+}
+
+#hero .hero-content img.hero-logo-glowing {
+    /* 1.25 = the graphic's width / height; 340px = header, badge, buttons and gaps */
+    width: min(620px, 100%, max(280px, calc((90vh - 340px) * 1.25)));
+}

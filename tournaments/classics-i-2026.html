@@ -15,11 +15,30 @@
     <meta name="keywords" content="Classics, Ape Squad, The Finals, Esports Tournament, League Series, EMEA, Americas">
     <title>Ape Squad Classics | Ape Squad Esports</title>
 
+    <!-- Search & share preview (Discord, X, etc.) -->
+    <link rel="canonical" href="https://apesquad.org/tournaments/classics-i-2026">
+    <meta property="og:site_name" content="Ape Squad">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://apesquad.org/tournaments/classics-i-2026">
+    <meta property="og:title" content="Ape Squad Classics | Ape Squad Esports">
+    <meta property="og:description" content="Ape Squad Classics: A Premier Tournament League Series for THE FINALS. EMEA &amp; Americas brackets.">
+    <meta property="og:image" content="https://apesquad.org/images/tournament/classics16x9.jpg">
+    <meta property="og:image:width" content="3152">
+    <meta property="og:image:height" content="1773">
+    <meta property="og:image:alt" content="Ape Squad Classics">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@apesquadorg">
+    <meta name="twitter:title" content="Ape Squad Classics | Ape Squad Esports">
+    <meta name="twitter:description" content="Ape Squad Classics: A Premier Tournament League Series for THE FINALS. EMEA &amp; Americas brackets.">
+    <meta name="twitter:image" content="https://apesquad.org/images/tournament/classics16x9.jpg">
+
+    <!-- Favicons -->
     <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
     <link rel="manifest" href="/favicons/site.webmanifest">
-    <meta name="theme-color" content="#0a0a0a">
+    <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#ff6f24">
+    <meta name="theme-color" content="#080808">
 
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +46,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Anton&family=Ayuthaya&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/style.css?v=2026121002">
 
     <style>
         /* ========================================= */
@@ -75,9 +94,16 @@
         .pulse-btn { animation: heroPulse 2s infinite; box-shadow: 0 0 0 0 rgba(1, 163, 235, 0.7); }
         @keyframes heroPulse { 0% { box-shadow: 0 0 0 0 rgba(1, 163, 235, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(1, 163, 235, 0); } 100% { box-shadow: 0 0 0 0 rgba(1, 163, 235, 0); } }
 
+        /* Watch Live / Discord: solid brand colours so the text stays readable */
+        .btn-brand { color: #ffffff !important; border-radius: 50px; transition: transform 0.2s ease, filter 0.2s ease; }
+        .btn-brand:hover { transform: translateY(-2px); filter: brightness(1.12); text-shadow: none; }
+        .btn-brand-twitch { background: #9146FF; box-shadow: 0 4px 18px rgba(145, 70, 255, 0.4); }
+        .btn-brand-discord { background: #5865F2; box-shadow: 0 4px 18px rgba(88, 101, 242, 0.4); }
+
         @media (max-width: 768px) {
             .hero-bottom-fade { height: 150px; }
-            .hero-text-content { margin-top: -2rem; }
+            /* Keep the intro text below the banner instead of on top of the logo */
+            .hero-text-content { margin-top: 1.25rem; }
         }
 
         /* ========================================= */
@@ -97,8 +123,8 @@
         /* ========================================= */
         /* GENERAL UI PANELS & GRIDS                 */
         /* ========================================= */
-        .region-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-        @media (max-width: 992px) { .region-grid { grid-template-columns: 1fr; } }
+        .region-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+        @media (max-width: 992px) { .region-grid { grid-template-columns: minmax(0, 1fr); } }
         
         .emea-title { color: #01a3eb; border-bottom: 2px solid #01a3eb; display: inline-block; padding-bottom: 5px; margin-bottom: 1rem; }
         .americas-title { color: #ff004c; border-bottom: 2px solid #ff004c; display: inline-block; padding-bottom: 5px; margin-bottom: 1rem; }
@@ -239,7 +265,7 @@
 
             <!-- Massive Edge-to-Edge Image (No Padding) -->
             <div class="hero-image-wrapper">
-                <img src="/images/tournament/classics-banner.png" alt="Ape Squad Classics League Series" class="hero-banner-image">
+                <img src="/images/tournament/classics-banner.webp" alt="Ape Squad Classics League Series" class="hero-banner-image">
                 <div class="hero-bottom-fade"></div>
             </div>
 
@@ -260,10 +286,10 @@
                     <a href="https://forms.gle/ZGb4kSdHRVUM7hWdA" target="_blank" class="btn btn-primary pulse-btn">
                         <i class="fa-solid fa-pen-to-square"></i> Register Now
                     </a>
-                    <a href="https://twitch.tv/apesquadorg" target="_blank" class="btn btn-hero-special" style="border-color: #9146FF; color: #9146FF; box-shadow: 0 0 10px rgba(145, 70, 255, 0.2);">
+                    <a href="https://twitch.tv/apesquadorg" target="_blank" rel="noopener noreferrer" class="btn btn-brand btn-brand-twitch">
                         <i class="fa-brands fa-twitch"></i> Watch Live
                     </a>
-                    <a href="https://discord.gg/apesquad" target="_blank" class="btn btn-hero-special" style="border-color: #5865F2; color: #5865F2;">
+                    <a href="https://discord.gg/apesquad" target="_blank" rel="noopener noreferrer" class="btn btn-brand btn-brand-discord">
                         <i class="fa-brands fa-discord"></i> Discord
                     </a>
                 </div>

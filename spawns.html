@@ -25,17 +25,31 @@
     <meta name="description" content="Join the Ape Squad community. Plan spawn manipulations, rotations, and cashout setups in The Finals with the Ape Squad Tactical Strat Planner.">
     <meta name="keywords" content="Ape Squad, esports, The Finals, spawn manipulation, strat planner, gaming community, pro players, live stream, discord, twitch">
 
-    <!-- ========================================= -->
-    <!-- 3. FAVICONS                               -->
-    <!-- ========================================= -->
+    <!-- Search & share preview (Discord, X, etc.) -->
+    <link rel="canonical" href="https://apesquad.org/spawns">
+    <meta property="og:site_name" content="Ape Squad">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://apesquad.org/spawns">
+    <meta property="og:title" content="Strat Planner | Ape Squad Esports">
+    <meta property="og:description" content="Join the Ape Squad community. Plan spawn manipulations, rotations, and cashout setups in The Finals with the Ape Squad Tactical Strat Planner.">
+    <meta property="og:image" content="https://apesquad.org/images/backgrounds/club.jpg">
+    <meta property="og:image:width" content="2560">
+    <meta property="og:image:height" content="1440">
+    <meta property="og:image:alt" content="Ape Squad">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@apesquadorg">
+    <meta name="twitter:title" content="Strat Planner | Ape Squad Esports">
+    <meta name="twitter:description" content="Join the Ape Squad community. Plan spawn manipulations, rotations, and cashout setups in The Finals with the Ape Squad Tactical Strat Planner.">
+    <meta name="twitter:image" content="https://apesquad.org/images/backgrounds/club.jpg">
+
+    <!-- Favicons -->
     <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
     <link rel="manifest" href="/favicons/site.webmanifest">
     <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#ff6f24">
-    <meta name="msapplication-TileColor" content="#070709">
-    <meta name="theme-color" content="#070709">
-    
+    <meta name="theme-color" content="#080808">
+
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +57,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <!-- Master Stylesheet -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2026121002">
     
     <style>
         /* ==========================================================================
@@ -1108,6 +1122,12 @@
             #planner-sidebar.collapsed {
                 transform: translateX(-100%);
             }
+            /* Phones: start the sidebar content below the floating Tools / Site Nav buttons
+               and leave a strip of map visible on the right */
+            #planner-sidebar {
+                width: min(340px, 88vw);
+                padding-top: 64px;
+            }
             #planner-toast {
                 left: 50%;
             }
@@ -1126,58 +1146,14 @@
     <header id="tactical-hud-header" aria-label="Tactical Site Navigation HUD">
         <div class="container">
             <a href="https://apesquad.org" class="logo">
-                <img src="/images/logo.png" alt="Ape Squad Logo" onerror="this.onerror=null;this.src='images/logo.png';">
+                <img src="/images/logo.webp" alt="Ape Squad Logo" onerror="this.onerror=null;this.src='images/logo.webp';">
             </a>
 
             <button class="mobile-nav-toggle" aria-controls="primary-navigation" aria-expanded="false" title="Pin / Unpin Site Navigation HUD">
             </button>
 
-            <nav>
-                <ul id="primary-navigation" class="nav-links">
-                    <li class="dropdown">
-                        <a href="https://apesquadshop.org/" class="dropbtn">Merch</a>
-                        <div class="dropdown-content">
-                            <a href="https://apesquadshop.org/">Apparel</a>
-                            <a href="https://www.owayo.com/store/apesquadorg/6a08f1a9b2dfe056707758">Jerseys</a>
-                        </div>
-                    </li>
-                    <li class="dropdown">
-                        <a href="/esports" class="dropbtn">Teams</a>
-                        <div class="dropdown-content">
-                            <a href="/esports">Esports</a>
-                            <a href="/partnered-creators">Partnered Creators</a>
-                        </div>
-                    </li>
-                    <li class="dropdown">
-                        <a href="/tournaments" class="dropbtn">Events</a>
-                        <div class="dropdown-content">
-                            <a href="/tournaments">Tournaments</a>
-                            <a href="/rules">Rules</a>
-                        </div>
-                    </li>
-                    <li><a href="/hire">Hire Us</a></li>
-                    <li><a href="/about">About</a></li>
-                    <li><a href="/gundata">Gundata</a></li>
-                </ul>
-            </nav>
 
-            <div class="social-links">
-                <a href="https://x.com/apesquadorg" target="_blank" rel="noopener noreferrer" aria-label="Follow us on X">
-                    <i class="fa-brands fa-x-twitter"></i>
-                </a>
-                <a href="https://twitch.tv/apesquadorg" target="_blank" rel="noopener noreferrer" aria-label="Watch us on Twitch">
-                    <i class="fa-brands fa-twitch"></i>
-                </a>
-                <a href="https://www.youtube.com/@ApeSquadOrg" target="_blank" rel="noopener noreferrer" aria-label="Subscribe on YouTube">
-                    <i class="fa-brands fa-youtube"></i>
-                </a>
-                <a href="https://open.spotify.com/artist/5hr7XMfbqDjrP4vnuHylmy" target="_blank" rel="noopener noreferrer" aria-label="Listen on Spotify">
-                    <i class="fa-brands fa-spotify"></i>
-                </a>
-                <a href="https://www.linkedin.com/company/ape-squad-org" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Linkedin">
-                    <i class="fa-brands fa-linkedin"></i>
-                </a>
-            </div>
+            <!-- Navigation and social links are loaded from /header.html by initTacticalHeaderHUD() -->
         </div>
     </header>
 
@@ -1314,7 +1290,7 @@
 
                 <!-- LOGO -->
                 <a href="/" class="sidebar-logo">
-                    <img src="images/logo.png" alt="Ape Squad Home">
+                    <img src="images/logo.webp" alt="Ape Squad Home">
                 </a>
 
                 <!-- YOUTUBE CTA BUTTON -->
@@ -1383,7 +1359,7 @@
                 if (logoImg) {
                     logoImg.onerror = () => {
                         logoImg.onerror = null;
-                        logoImg.src = 'images/logo.png';
+                        logoImg.src = 'images/logo.webp';
                     };
                 }
 
@@ -1533,7 +1509,7 @@
                     let img = this.mapCache.get(name);
                     if (!img) {
                         img = new Image();
-                        img.src = `images/mapsmanip/${name}.png`;
+                        img.src = `images/mapsmanip/${name}.webp`;   // lossless, pixel-identical to the original PNGs
                         if (img.decode) {
                             await img.decode();
                         } else {

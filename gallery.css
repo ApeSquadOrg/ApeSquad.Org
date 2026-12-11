@@ -1,0 +1,544 @@
+/* ==========================================================================
+   APE SQUAD GALLERY
+   Shared by the gallery hub (/gallery) and every collection page (/gallery/...)
+   Uses the colour + type tokens from style.css.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* 1. HUB HERO                                                         */
+/* ------------------------------------------------------------------ */
+.gallery-hero {
+    position: relative;
+    min-height: 46vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 7rem 2rem 3.5rem 2rem;
+    overflow: hidden;
+    background: var(--midnight-black);
+    margin-top: -85px;
+}
+
+.gallery-hero .hero-background-image {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.gallery-hero .hero-background-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(0.32) contrast(1.15);
+}
+
+.gallery-hero .hero-background-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(7, 7, 9, 0.35) 0%, rgba(7, 7, 9, 0.95) 100%),
+                linear-gradient(180deg, transparent 60%, var(--midnight-black) 100%);
+}
+
+.gallery-hero .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding-top: 60px;
+}
+
+.gallery-hero h1 {
+    font-size: clamp(3.6rem, 8vw, 6.5rem);
+    line-height: 0.88;
+}
+
+.gallery-hero p {
+    font-size: 1.2rem;
+    color: #d1d1dc;
+    max-width: 56ch;
+    margin: 0 auto;
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. HUB COLLECTION CARDS                                             */
+/* ------------------------------------------------------------------ */
+.collections {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+a.collection-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-card);
+    border: 1px solid var(--surface-border-subtle);
+    border-radius: 10px;
+    overflow: hidden;
+    color: var(--pure-white);
+    text-shadow: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+a.collection-card:hover,
+a.collection-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--jersey-orange);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7), 0 0 26px rgba(255, 111, 36, 0.22);
+    color: var(--pure-white);
+    text-shadow: none;
+    outline: none;
+}
+
+/* Cover: one image by default... */
+.collection-cover {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3px;
+    aspect-ratio: 16 / 9;
+    background: var(--near-black);
+    overflow: hidden;
+}
+
+.collection-cover img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    object-position: 50% 28%;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+a.collection-card:hover .collection-cover img {
+    transform: scale(1.04);
+}
+
+/* ...or a strip of four portraits */
+.collection-cover.is-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    aspect-ratio: 8 / 3;
+}
+
+.collection-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 1.4rem 1.5rem 1.6rem 1.5rem;
+    flex-grow: 1;
+}
+
+.collection-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--jersey-peach);
+}
+
+.collection-info h3 {
+    font-size: clamp(1.8rem, 2.6vw, 2.3rem);
+    line-height: 0.95;
+    margin: 0;
+}
+
+.collection-info p {
+    font-size: 1rem;
+    margin: 0;
+    color: #b8b8c4;
+}
+
+.collection-count {
+    margin-top: auto;
+    padding-top: 0.6rem;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: #8e8e9e;
+}
+
+/* The big card: full width, cover strip on top, info in one row */
+a.collection-card.is-featured {
+    grid-column: 1 / -1;
+}
+
+.collection-card.is-featured .collection-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 2rem;
+    row-gap: 0.6rem;
+    padding: 1.75rem 2rem 2rem 2rem;
+}
+
+.collection-card.is-featured .collection-info > * {
+    grid-column: 1;
+}
+
+.collection-card.is-featured .collection-info h3 {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+}
+
+.collection-card.is-featured .collection-cta {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+}
+
+.collection-card.is-featured .collection-count {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+@media (max-width: 1000px) {
+    .collections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+    .collections { grid-template-columns: 1fr; padding: 0 1.25rem; }
+    .collection-card.is-featured .collection-info { grid-template-columns: 1fr; padding: 1.4rem 1.5rem 1.6rem 1.5rem; }
+    .collection-card.is-featured .collection-cta { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 0.5rem; }
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. COLLECTION PAGE HEADER                                           */
+/* ------------------------------------------------------------------ */
+.album {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 2.75rem 2rem 5rem 2rem;
+}
+
+.album-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+.album-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #b8b8c4;
+}
+
+.album-header h1 {
+    font-size: clamp(3rem, 7.5vw, 6rem);
+    line-height: 0.9;
+    text-align: left;
+}
+
+.album-header p {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #b8b8c4;
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. BENTO PHOTO GRID                                                 */
+/*    js/gallery.js builds columns > rows > tiles. Every tile has its  */
+/*    photo's own shape (nothing is cropped) and the column widths are */
+/*    solved so the whole block ends level.                            */
+/* ------------------------------------------------------------------ */
+.bento {
+    --gap: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--gap);
+    min-height: 60vh;
+}
+
+@media (max-width: 700px) { .bento { --gap: 6px; } }
+
+.bento-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    min-width: 0;
+}
+
+.bento-row {
+    display: flex;
+    gap: var(--gap);
+}
+
+.bento-tile {
+    position: relative;
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--surface-card);
+    color: var(--pure-white);
+    font: inherit;
+    text-align: left;
+    cursor: zoom-in;
+}
+
+.bento-tile img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.35s ease, transform 0.5s ease;
+}
+
+.bento-tile img.is-ready { opacity: 1; }
+
+/* Name plate */
+.bento-name {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2.4rem 0.8rem 0.65rem 0.8rem;
+    font-family: var(--font-headline);
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, transparent 0%, rgba(7, 7, 9, 0.82) 100%);
+    pointer-events: none;
+}
+
+.bento-tile.is-large .bento-name {
+    font-size: clamp(1.3rem, 2vw, 1.8rem);
+    padding: 4rem 1.1rem 0.95rem 1.1rem;
+}
+
+.bento-tile.is-small .bento-name {
+    font-size: 0.8rem;
+    padding: 1.8rem 0.55rem 0.5rem 0.55rem;
+}
+
+.bento-expand {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border-radius: 4px;
+    background: rgba(7, 7, 9, 0.75);
+    font-size: 0.85rem;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.bento-tile.is-small .bento-expand { display: none; }
+
+.bento-tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid transparent;
+    transition: border-color 0.2s ease;
+    pointer-events: none;
+}
+
+.bento-tile:hover img { transform: scale(1.04); }
+.bento-tile:hover .bento-expand,
+.bento-tile:focus-visible .bento-expand { opacity: 1; }
+.bento-tile:hover::after { border-color: var(--jersey-orange); }
+.bento-tile:focus-visible { outline: none; }
+.bento-tile:focus-visible::after { border-color: var(--pure-white); }
+
+/* Line under the grid */
+.bento-end {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--surface-border-subtle);
+}
+
+.bento-end strong {
+    font-family: var(--font-headline);
+    font-weight: 400;
+    font-size: 1.8rem;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.bento-status {
+    color: #b8b8c4;
+    font-size: 1rem;
+    padding: 2rem 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. LIGHTBOX                                                         */
+/* ------------------------------------------------------------------ */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: center;
+    background: #040406;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.lightbox[hidden] { display: none; }
+.lightbox.is-open { opacity: 1; }
+
+.lightbox-stage {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem 0 0.5rem 0;
+    cursor: zoom-out;
+}
+
+.lightbox-stage img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 6.5rem);
+    max-height: calc(100dvh - 6.5rem);
+    object-fit: contain;
+    border-radius: 4px;
+    cursor: default;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+}
+
+.lightbox-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1.5rem 1.1rem 1.5rem;
+}
+
+.lightbox-name {
+    font-family: var(--font-headline);
+    font-size: 1.5rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.lightbox-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    font-size: 0.9rem;
+    color: #b8b8c4;
+    white-space: nowrap;
+}
+
+.lightbox-meta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--pure-white);
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.lightbox-btn {
+    width: 3rem;
+    height: 3rem;
+    margin: 0 0.75rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--surface-border);
+    border-radius: 4px;
+    background: rgba(18, 18, 23, 0.9);
+    color: var(--pure-white);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-btn:hover,
+.lightbox-btn:focus-visible {
+    background: var(--jersey-gradient-h);
+    border-color: transparent;
+    outline: none;
+}
+
+.lightbox-prev { grid-column: 1; grid-row: 1; }
+.lightbox-next { grid-column: 3; grid-row: 1; }
+
+.lightbox-close {
+    position: absolute;
+    top: 1rem;
+    right: 0.25rem;
+    z-index: 2;
+}
+
+body.lightbox-open { overflow: hidden; }
+
+@media (max-width: 700px) {
+    .album { padding: 1.75rem 0.75rem 3.5rem 0.75rem; }
+    .album-header { padding: 0 0.5rem; }
+    .bento-end { padding-left: 0.5rem; padding-right: 0.5rem; }
+
+    /* Photo goes edge to edge; arrows sit over it at the bottom corners */
+    .lightbox { grid-template-columns: minmax(0, 1fr); }
+    .lightbox-stage { grid-column: 1; padding: 3.75rem 0 0.25rem 0; }
+    .lightbox-stage img { max-height: calc(100vh - 10.5rem); max-height: calc(100dvh - 10.5rem); border-radius: 0; }
+    .lightbox-prev,
+    .lightbox-next {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: end;
+        margin-bottom: 0.75rem;
+        z-index: 2;
+    }
+    .lightbox-prev { justify-self: start; }
+    .lightbox-next { justify-self: end; }
+    .lightbox-bar { flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 0.6rem 1rem 1rem 1rem; }
+    .lightbox-name { font-size: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bento-tile img,
+    .collection-cover img,
+    a.collection-card,
+    .lightbox { transition: none; }
+    .bento-tile:hover img,
+    a.collection-card:hover .collection-cover img { transform: none; }
+    a.collection-card:hover { transform: none; }
+}

@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     leftFeature.rel = "noopener noreferrer";
     leftFeature.className = "side-feature left";
     leftFeature.innerHTML = `
-        <img src="/images/features/merch.png" alt="Ape Squad Merch">
+        <img src="/images/features/merch.webp" alt="Ape Squad Merch">
     `;
 
     // 2. Create Right Feature (Steam/Bundle)
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     rightFeature.rel = "noopener noreferrer";
     rightFeature.className = "side-feature right";
     rightFeature.innerHTML = `
-        <img src="/images/features/bundle.png" alt="Ape Squad Community">
+        <img src="/images/features/bundle.webp" alt="Ape Squad Community">
     `;
 
     // 3. Inject into the page
