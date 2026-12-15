@@ -1,43 +1,63 @@
-<!-- The content of footer.html -->
-<footer class="site-footer">
-    <div class="container">
-        <div class="footer-content">
-            <div class="footer-section about">
-                <img src="/images/logo.webp" alt="Ape Squad Logo" class="footer-logo">
-                <p>Dominating The Finals. Welcome to the Jungle.</p>
-                <div class="socials">
-                    <a href="https://x.com/apesquadorg" target="_blank" rel="noopener noreferrer" aria-label="Follow us on X">
-                        <i class="fa-brands fa-x-twitter"></i>
-                    </a>
-                    <a href="https://twitch.tv/apesquadorg" target="_blank" rel="noopener noreferrer" aria-label="Watch us on Twitch">
-                        <i class="fa-brands fa-twitch"></i>
-                    </a>
-                    <a href="https://www.youtube.com/@ApeSquadOrg" target="_blank" rel="noopener noreferrer" aria-label="Subscribe on YouTube">
-                        <i class="fa-brands fa-youtube"></i>
-                    </a>
-                    <a href="https://open.spotify.com/artist/5hr7XMfbqDjrP4vnuHylmy" target="_blank" rel="noopener noreferrer" aria-label="Listen on Spotify">
-                        <i class="fa-brands fa-spotify"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/company/ape-squad-org" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Linkedin">
-                        <i class="fa-brands fa-linkedin"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="footer-section links">
-                <h3>Quick Links</h3>
-                <ul>
-                    <li><a href="https://apesquad.org">Home</a></li>
-                    <li><a href="https://apesquadshop.org/">Merch</a></li>
-                    <li><a href="/partnered-creators">Partnered Creators</a></li>
-                    <li><a href="/tournaments">Tournaments</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>© 2026 Ape Squad | Ape Squad Org LLC. All Rights Reserved.</p>
-            <p style="margin-top: 0.5rem; font-size: 0.85rem;">
-                <a href="/terms" style="color: #8e8e9e; text-decoration: underline; text-underline-offset: 3px;">Terms of Service</a>
-            </p>
+<!-- Site footer: loaded into <footer class="site-footer"> on every page by js/main.js -->
+<div class="footer-grid">
+    <div class="footer-brand">
+        <a href="/" class="footer-logo-link" aria-label="Ape Squad home">
+            <img src="/images/brand/logo-horizontal-white.webp" alt="Ape Squad" class="footer-logo">
+        </a>
+        <p>Esports organization and live broadcast studio for THE FINALS.</p>
+        <div class="socials">
+            <a href="https://x.com/apesquadorg" target="_blank" rel="noopener noreferrer" aria-label="Ape Squad on X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://twitch.tv/apesquadorg" target="_blank" rel="noopener noreferrer" aria-label="Ape Squad on Twitch"><i class="fa-brands fa-twitch"></i></a>
+            <a href="https://www.youtube.com/@ApeSquadOrg" target="_blank" rel="noopener noreferrer" aria-label="Ape Squad on YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://discord.gg/apesquad" target="_blank" rel="noopener noreferrer" aria-label="Ape Squad Discord"><i class="fa-brands fa-discord"></i></a>
+            <a href="https://open.spotify.com/artist/5hr7XMfbqDjrP4vnuHylmy" target="_blank" rel="noopener noreferrer" aria-label="Ape Squad on Spotify"><i class="fa-brands fa-spotify"></i></a>
+            <a href="https://www.linkedin.com/company/ape-squad-org" target="_blank" rel="noopener noreferrer" aria-label="Ape Squad on LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
         </div>
     </div>
-</footer>
+
+    <nav class="footer-col" aria-label="Explore">
+        <h3>Explore</h3>
+        <ul>
+            <li><a href="/esports">Teams</a></li>
+            <li><a href="/partnered-creators">Partnered Creators</a></li>
+            <li><a href="/tournaments">Events</a></li>
+            <li><a href="/rules">Rules</a></li>
+            <li><a href="/media/">Our Work</a></li>
+        </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Work with us">
+        <h3>Work With Us</h3>
+        <ul>
+            <li><a href="/hire-us">Hire Us</a></li>
+            <li><a href="/press">Press Kit</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="https://apesquadshop.org/" target="_blank" rel="noopener noreferrer">Merch Store</a></li>
+            <li><a href="https://www.owayo.com/store/apesquadorg/6ae5eb9493b23957753749" target="_blank" rel="noopener noreferrer">Jerseys</a></li>
+        </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Tools">
+        <h3>Tools</h3>
+        <ul>
+            <li><a href="/gundata">Weapon Lab</a></li>
+            <li><a href="/spawns">Strat Planner</a></li>
+        </ul>
+    </nav>
+
+    <div class="footer-col">
+        <h3>Contact</h3>
+        <ul>
+            <li><a href="mailto:apesquadorg@gmail.com" class="footer-email">apesquadorg@gmail.com</a></li>
+            <li><a href="https://discord.gg/apesquad" target="_blank" rel="noopener noreferrer">Discord Server</a></li>
+        </ul>
+    </div>
+</div>
+
+<div class="footer-bottom">
+    <p>© 2026 Ape Squad Org LLC. All rights reserved.</p>
+    <ul class="footer-legal">
+        <li><a href="/terms">Terms of Service</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
+    </ul>
+</div>

@@ -43,454 +43,96 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Ayuthaya&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800;900&family=Saira+Condensed:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Global Stylesheets -->
-    <link rel="stylesheet" href="style.css?v=2026121002">
-    <link rel="stylesheet" href="profile-card.css">
+    <link rel="stylesheet" href="/css/style.css?v=2026121106">
     
-    <!-- PAGE-SPECIFIC STYLES (ESPORTS ONLY) -->
-    <style>
-        /* Hero Banner */
-        #club-hero {
-            position: relative;
-            min-height: 72vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 7rem 2rem 5rem 2rem;
-            overflow: hidden;
-            background: var(--midnight-black);
-            margin-top: -85px;
-        }
 
-        .hero-background-image {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-
-        .hero-background-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            filter: brightness(0.38) contrast(1.15);
-        }
-
-        .hero-background-image::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at center, rgba(7, 7, 9, 0.4) 0%, rgba(7, 7, 9, 0.95) 100%),
-                        linear-gradient(180deg, transparent 65%, var(--midnight-black) 100%);
-        }
-
-        #club-hero .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 900px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.25rem;
-            padding-top: 60px;
-        }
-
-        #club-hero h2 {
-            font-size: clamp(3.6rem, 8vw, 6.5rem);
-            margin-bottom: 0.5rem;
-            line-height: 0.88;
-        }
-
-        .club-intro {
-            font-size: 1.2rem;
-            color: #d1d1dc;
-            max-width: 60ch;
-            margin: 0 auto;
-        }
-
-        .hero-quick-nav {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-top: 1rem;
-        }
-
-        /* Dual Brand Logo Header */
-        .roster-header-brand {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .brand-pill-logo {
-            height: 48px;
-            width: auto;
-            object-fit: contain;
-            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.8));
-        }
-
-        .brand-divider {
-            color: rgba(255, 255, 255, 0.25);
-            font-family: var(--font-headline);
-            font-size: 1.8rem;
-        }
-
-        /* Team Roster Grid */
-        .team-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 2.25rem;
-            justify-content: center;
-            margin-top: 3rem;
-        }
-
-        .squad-member-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transition: transform 0.25s ease;
-        }
-
-        .squad-member-container:hover {
-            transform: translateY(-5px);
-        }
-
-        .pc-card-wrapper {
-            width: 100%;
-            display: flex;
-            justify-content: center;
-        }
-
-        .squad-member-container .social-links {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1rem;
-            margin-top: 1.25rem;
-            min-height: 38px;
-        }
-
-        .squad-member-container .social-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: var(--surface-card);
-            border: 1px solid var(--surface-border);
-            color: #d1d1dc;
-            font-size: 1rem;
-            transition: all 0.2s ease;
-            text-decoration: none;
-        }
-
-        .squad-member-container .social-links a:hover {
-            background: var(--jersey-gradient-h);
-            border-color: transparent;
-            color: #ffffff;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(255, 111, 36, 0.4);
-        }
-
-        @media (max-width: 768px) {
-            .team-grid {
-                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-                gap: 1.75rem;
-            }
-        }
-    </style>
 </head>
 <body>
 
     <header class="navbar"></header> <!-- Populated by main.js -->
 
     <main>
+        <div class="scrolly" data-scrolly style="--steps: 2;">
+        <section class="sheet" aria-labelledby="esports-title">
+            <div class="sheet-bar sheet-bar--top"><span><span class="on">Teams</span></span><span>Rosters 2025 &ndash; 2026</span></div>
 
-        <!-- ====================================================== -->
-        <!-- HERO BANNER SECTION                                    -->
-        <!-- ====================================================== -->
-        <section id="club-hero">
-            <div class="hero-background-image">
-                <img src="/images/backgrounds/esports.webp" alt="Ape Squad in the arena" loading="eager" decoding="async">
-            </div>
-            
-            <div class="hero-content">
-                <div class="hero-tagline-badge">
-                    <span>ROSTERS</span>
-                    <span class="tagline-dot">•</span>
-                    <span>TEAMS</span>
+            <div class="sheet-body esports-body">
+                <h1 id="esports-title" class="mega mega-vert">Esports</h1>
+
+                <div class="esports-main">
+                    <div class="esports-head">
+                        <div class="idx" role="tablist" aria-label="Rosters" data-tabs>
+                            <button type="button" role="tab" id="tab-2026" aria-controls="ape-squad-2026" aria-selected="true"><span class="n">01</span><span class="t">Ape Squad 2026</span><span class="m">Active &middot; The Grand Major</span></button>
+                            <button type="button" role="tab" id="tab-2025" aria-controls="ape-squad-2025" aria-selected="false" tabindex="-1"><span class="n">02</span><span class="t">Ape Squad 2025</span><span class="m">TGM25 $100K Major</span></button>
+                        </div>
+                        <div class="esports-intro">
+                            <img class="game-logo" src="/images/logos/the-finals-white.png" alt="THE FINALS" decoding="async">
+                            <p class="sheet-intro">Dominating the arena across Asia and Europe. From the pioneering days of Emerald Apes and Ape Aura to the championship stages of The Grand Major.</p>
+
+                        </div>
+                    </div>
+
+                    <div class="panels">
+                        <div id="ape-squad-2026" class="roster roster--five" role="tabpanel" aria-labelledby="tab-2026">
+                    <figure class="player">
+                        <a class="player-img" href="https://liquipedia.net/thefinals/July" target="_blank" rel="noopener noreferrer" aria-label="July on Liquipedia"><img src="/images/tgm26/web/july4-960.webp" srcset="/images/tgm26/web/july4-480.webp 480w, /images/tgm26/web/july4-960.webp 960w" sizes="(max-width: 960px) 50vw, 22vw" alt="July" loading="lazy" decoding="async" style="object-position: 50% 18%;"><span class="player-cta"><i class="icon-liquipedia" aria-hidden="true"></i> Liquipedia</span></a>
+                        <figcaption><div><h3><a href="https://liquipedia.net/thefinals/July" target="_blank" rel="noopener noreferrer">July</a></h3><span class="role">Player</span></div></figcaption>
+                    </figure>
+                    <figure class="player">
+                        <a class="player-img" href="https://liquipedia.net/thefinals/BLAD3R" target="_blank" rel="noopener noreferrer" aria-label="BLAD3R on Liquipedia"><img src="/images/tgm26/web/blad3r1-960.webp" srcset="/images/tgm26/web/blad3r1-480.webp 480w, /images/tgm26/web/blad3r1-960.webp 960w" sizes="(max-width: 960px) 50vw, 22vw" alt="BLAD3R" loading="lazy" decoding="async" style="object-position: 50% 18%;"><span class="player-cta"><i class="icon-liquipedia" aria-hidden="true"></i> Liquipedia</span></a>
+                        <figcaption><div><h3><a href="https://liquipedia.net/thefinals/BLAD3R" target="_blank" rel="noopener noreferrer">BLAD3R</a></h3><span class="role">Player</span></div></figcaption>
+                    </figure>
+                    <figure class="player">
+                        <a class="player-img" href="https://liquipedia.net/thefinals/YangDoun" target="_blank" rel="noopener noreferrer" aria-label="YangDoun on Liquipedia"><img src="/images/team/yangdoun2-960.webp" srcset="/images/team/yangdoun2-480.webp 480w, /images/team/yangdoun2-960.webp 960w, /images/team/yangdoun2-2000.webp 2000w" sizes="(max-width: 960px) 50vw, 22vw" alt="YangDoun" loading="lazy" decoding="async" style="object-position: 50% 30%;"><span class="player-cta"><i class="icon-liquipedia" aria-hidden="true"></i> Liquipedia</span></a>
+                        <figcaption><div><h3><a href="https://liquipedia.net/thefinals/YangDoun" target="_blank" rel="noopener noreferrer">YangDoun</a></h3><span class="role">Player</span></div><div class="ilinks"><a href="https://www.youtube.com/@YangDoun" target="_blank" rel="noopener noreferrer" aria-label="YangDoun on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a><a href="https://www.twitch.tv/yangdoun" target="_blank" rel="noopener noreferrer" aria-label="YangDoun on Twitch"><i class="fa-brands fa-twitch" aria-hidden="true"></i></a></div></figcaption>
+                    </figure>
+                    <figure class="player">
+                        <a class="player-img" href="https://liquipedia.net/thefinals/Xinwu" target="_blank" rel="noopener noreferrer" aria-label="XinWu on Liquipedia"><img src="/images/tgm26/web/xinwu2-960.webp" srcset="/images/tgm26/web/xinwu2-480.webp 480w, /images/tgm26/web/xinwu2-960.webp 960w" sizes="(max-width: 960px) 50vw, 22vw" alt="XinWu" loading="lazy" decoding="async" style="object-position: 50% 18%;"><span class="player-cta"><i class="icon-liquipedia" aria-hidden="true"></i> Liquipedia</span></a>
+                        <figcaption><div><h3><a href="https://liquipedia.net/thefinals/Xinwu" target="_blank" rel="noopener noreferrer">XinWu</a></h3><span class="role">Player</span></div></figcaption>
+                    </figure>
+                    <figure class="player">
+                        <a class="player-img" href="https://liquipedia.net/thefinals/TonyQuartz" target="_blank" rel="noopener noreferrer" aria-label="TonyQuartz on Liquipedia"><img src="/images/tgm26/web/tonyquartz2-960.webp" srcset="/images/tgm26/web/tonyquartz2-480.webp 480w, /images/tgm26/web/tonyquartz2-960.webp 960w" sizes="(max-width: 960px) 50vw, 18vw" alt="TonyQuartz" loading="lazy" decoding="async" style="object-position: 50% 15%;"><span class="player-cta"><i class="icon-liquipedia" aria-hidden="true"></i> Liquipedia</span></a>
+                        <figcaption><div><h3><a href="https://liquipedia.net/thefinals/TonyQuartz" target="_blank" rel="noopener noreferrer">TonyQuartz</a></h3><span class="role">Head coach</span></div></figcaption>
+                    </figure>
+                        </div>
+                        <div id="ape-squad-2025" class="roster" role="tabpanel" aria-labelledby="tab-2025" hidden>
+                    <figure class="player">
+                        <a class="player-img" href="https://liquipedia.net/thefinals/MrRedFox" target="_blank" rel="noopener noreferrer" aria-label="Mr.RedFox on Liquipedia"><img src="/images/team/mrredfox.webp" alt="Mr.RedFox" loading="lazy" decoding="async" style="object-position: 50% 30%;"><span class="player-cta"><i class="icon-liquipedia" aria-hidden="true"></i> Liquipedia</span></a>
+                        <figcaption><div><h3><a href="https://liquipedia.net/thefinals/MrRedFox" target="_blank" rel="noopener noreferrer">Mr.RedFox</a></h3><span class="role">Player</span></div><div class="ilinks"><a href="https://x.com/MrRedFox77" target="_blank" rel="noopener noreferrer" aria-label="Mr.RedFox on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></div></figcaption>
+                    </figure>
+                    <figure class="player">
+                        <a class="player-img" href="https://liquipedia.net/thefinals/Manda" target="_blank" rel="noopener noreferrer" aria-label="Manda on Liquipedia"><img src="/images/team/manda.webp" alt="Manda" loading="lazy" decoding="async" style="object-position: 50% 30%;"><span class="player-cta"><i class="icon-liquipedia" aria-hidden="true"></i> Liquipedia</span></a>
+                        <figcaption><div><h3><a href="https://liquipedia.net/thefinals/Manda" target="_blank" rel="noopener noreferrer">Manda</a></h3><span class="role">Player</span></div><div class="ilinks"><a href="https://x.com/Manda_YEAH" target="_blank" rel="noopener noreferrer" aria-label="Manda on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></div></figcaption>
+                    </figure>
+                    <figure class="player">
+                        <a class="player-img" href="https://liquipedia.net/thefinals/KriegerBlue" target="_blank" rel="noopener noreferrer" aria-label="KriegerBlue on Liquipedia"><img src="/images/team/kriegerblue.webp" alt="KriegerBlue" loading="lazy" decoding="async" style="object-position: 50% 30%;"><span class="player-cta"><i class="icon-liquipedia" aria-hidden="true"></i> Liquipedia</span></a>
+                        <figcaption><div><h3><a href="https://liquipedia.net/thefinals/KriegerBlue" target="_blank" rel="noopener noreferrer">KriegerBlue</a></h3><span class="role">Player</span></div><div class="ilinks"><a href="https://www.twitch.tv/kriegerblue" target="_blank" rel="noopener noreferrer" aria-label="KriegerBlue on Twitch"><i class="fa-brands fa-twitch" aria-hidden="true"></i></a><a href="https://x.com/KriegerBlue" target="_blank" rel="noopener noreferrer" aria-label="KriegerBlue on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a><a href="https://www.tiktok.com/@kriegerblue?lang=de-DE" target="_blank" rel="noopener noreferrer" aria-label="KriegerBlue on TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a><a href="https://www.instagram.com/krieger.blue/?hl=de" target="_blank" rel="noopener noreferrer" aria-label="KriegerBlue on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></div></figcaption>
+                    </figure>
+                    <figure class="player">
+                        <a class="player-img" href="https://liquipedia.net/thefinals/TonyQuartz" target="_blank" rel="noopener noreferrer" aria-label="TonyQuartz on Liquipedia"><img src="/images/team/tonyquartz.webp" alt="TonyQuartz" loading="lazy" decoding="async" style="object-position: 50% 30%;"><span class="player-cta"><i class="icon-liquipedia" aria-hidden="true"></i> Liquipedia</span></a>
+                        <figcaption><div><h3><a href="https://liquipedia.net/thefinals/TonyQuartz" target="_blank" rel="noopener noreferrer">TonyQuartz</a></h3><span class="role">Head coach</span></div></figcaption>
+                    </figure>
+                        </div>
+                    </div>
                 </div>
-
-                <h2 class="glitch" data-text="ESPORTS LEGACY">ESPORTS LEGACY</h2>
-                
-                <p class="club-intro">
-                    Dominating the arena across Asia and Europe. From the pioneering days of Emerald Apes and Ape Aura to the championship stages of The Grand Major.
-                </p>
-
-                <div class="hero-quick-nav">
-                    <a href="#ape-squad-2026" class="btn btn-hero-primary btn-sm">
-                        2026 Roster <i class="fa-solid fa-arrow-down"></i>
-                    </a>
-                    <a href="#ape-squad-2025" class="btn btn-secondary btn-sm">
-                        2025 Roster <i class="fa-solid fa-trophy"></i>
-                    </a>
-                </div>
             </div>
+
+            <div class="sheet-bar sheet-bar--foot"><span>Ape Squad Esports &middot; THE FINALS</span><span>Teams</span></div>
         </section>
-
-
-        <!-- ====================================================== -->
-        <!-- CURRENT ROSTER: APE SQUAD 2026 (Road to TGM)           -->
-        <!-- ====================================================== -->
-        <section id="ape-squad-2026" class="content-curtain">
-            <div class="container">
-                <div class="compact-header">
-                    <div class="roster-header-brand">
-                        <img src="images/thefinals.webp" alt="The Finals Logo" class="brand-pill-logo" loading="lazy" decoding="async">
-                        <span class="brand-divider">/</span>
-                        <img src="images/apesquad.webp" alt="Ape Squad Logo" class="brand-pill-logo" loading="lazy" decoding="async">
-                    </div>
-
-                    <span class="eyebrow">THE GRAND MAJOR 2026</span>
-                    <h2 class="glitch" data-text="APE SQUAD 2026">APE SQUAD 2026</h2>
-                    <p>The active tournament roster competing at the highest tier in The Finals Pro League.</p>
-                </div>
-
-                <div class="team-grid">
-                    
-                    <!-- Player 1: July -->
-                    <div class="squad-member-container">
-                        <div class="pc-card-wrapper">
-                            <section class="pc-card">
-                                <div class="pc-inside">
-                                    <div class="pc-shine"></div><div class="pc-glare"></div>
-                                    <div class="pc-content pc-avatar-content">
-                                        <img class="avatar" src="images/team/july.webp" alt="July avatar" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='https://placehold.co/400x400/121217/ff6f24?text=July'">
-                                    </div>
-                                    <div class="pc-content">
-                                        <div class="pc-details">
-                                            <h3>July</h3>
-                                        </div>
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-                        <div class="social-links">
-                            <!-- Populated when available -->
-                        </div>
-                    </div>
-
-                    <!-- Player 2: BLAD3R -->
-                    <div class="squad-member-container">
-                        <div class="pc-card-wrapper">
-                            <section class="pc-card">
-                                <div class="pc-inside">
-                                    <div class="pc-shine"></div><div class="pc-glare"></div>
-                                    <div class="pc-content pc-avatar-content">
-                                        <img class="avatar" src="images/team/blad3r.webp" alt="BLAD3R avatar" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='https://placehold.co/400x400/121217/ff6f24?text=BLAD3R'">
-                                    </div>
-                                    <div class="pc-content">
-                                        <div class="pc-details">
-                                            <h3>BLAD3R</h3>
-                                        </div>
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-                        <div class="social-links">
-                            <!-- Populated when available -->
-                        </div>
-                    </div>
-                    
-                    <!-- Player 3: YangDoun -->
-                    <div class="squad-member-container">
-                        <div class="pc-card-wrapper">
-                            <section class="pc-card">
-                                <div class="pc-inside">
-                                    <div class="pc-shine"></div><div class="pc-glare"></div>
-                                    <div class="pc-content pc-avatar-content">
-                                        <img class="avatar" src="images/team/yangdoun.webp" alt="YangDoun avatar" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='https://placehold.co/400x400/121217/ff6f24?text=YangDoun'">
-                                    </div>
-                                    <div class="pc-content">
-                                        <div class="pc-details">
-                                            <h3>YangDoun</h3>
-                                        </div>
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-                        <div class="social-links">
-                            <a href="https://www.youtube.com/@YangDoun" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                            <a href="https://www.twitch.tv/yangdoun" target="_blank" rel="noopener noreferrer" title="Twitch"><i class="fa-brands fa-twitch"></i></a>
-                        </div>
-                    </div>
-                    
-                    <!-- Player 4: XinWu -->
-                    <div class="squad-member-container">
-                        <div class="pc-card-wrapper">
-                            <section class="pc-card">
-                                <div class="pc-inside">
-                                    <div class="pc-shine"></div><div class="pc-glare"></div>
-                                    <div class="pc-content pc-avatar-content">
-                                        <img class="avatar" src="images/team/xinwu.webp" alt="XinWu avatar" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='https://placehold.co/400x400/121217/ff6f24?text=XinWu'">
-                                    </div>
-                                    <div class="pc-content">
-                                        <div class="pc-details">
-                                            <h3>XinWu</h3>
-                                        </div>
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-                        <div class="social-links">
-                            <!-- Populated when available -->
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-
-        <!-- ====================================================== -->
-        <!-- ERA 1: APE SQUAD 2025 (The Peak)                       -->
-        <!-- ====================================================== -->
-        <section id="ape-squad-2025" class="content-curtain section-alt">
-            <div class="container">
-                <div class="compact-header">
-                    <div class="roster-header-brand">
-                        <img src="images/thefinals.webp" alt="The Finals Logo" class="brand-pill-logo" loading="lazy" decoding="async">
-                        <span class="brand-divider">/</span>
-                        <img src="images/apesquad.webp" alt="Ape Squad Logo" class="brand-pill-logo" loading="lazy" decoding="async">
-                    </div>
-
-                    <span class="eyebrow">THE GRAND MAJOR 2025</span>
-                    <h2 class="glitch" data-text="APE SQUAD 2025">APE SQUAD 2025</h2>
-                    <p>The TGM25 $100K Major lineup. The historic roster that cemented our legacy in the arena.</p>
-                </div>
-
-                <div class="team-grid">
-                    
-                    <!-- Player 1: Mr.RedFox -->
-                    <div class="squad-member-container">
-                        <div class="pc-card-wrapper">
-                            <section class="pc-card">
-                                <div class="pc-inside">
-                                    <div class="pc-shine"></div><div class="pc-glare"></div>
-                                    <div class="pc-content pc-avatar-content">
-                                        <img class="avatar" src="images/team/mrredfox.webp" alt="Mr.RedFox avatar" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='https://placehold.co/400x400/121217/ff6f24?text=Mr.RedFox'">
-                                    </div>
-                                    <div class="pc-content">
-                                        <div class="pc-details">
-                                            <h3>Mr.RedFox</h3>
-
-                                        </div>
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-                        <div class="social-links">
-                            <a href="https://x.com/MrRedFox77" target="_blank" rel="noopener noreferrer" title="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
-                        </div>
-                    </div>
-                    
-                    <!-- Player 2: Manda -->
-                    <div class="squad-member-container">
-                        <div class="pc-card-wrapper">
-                            <section class="pc-card">
-                                <div class="pc-inside">
-                                    <div class="pc-shine"></div><div class="pc-glare"></div>
-                                    <div class="pc-content pc-avatar-content">
-                                        <img class="avatar" src="images/team/manda.webp" alt="Manda avatar" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='https://placehold.co/400x400/121217/ff6f24?text=Manda'">
-                                    </div>
-                                    <div class="pc-content">
-                                        <div class="pc-details">
-                                            <h3>Manda</h3>
-                                      
-                                        </div>
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-                        <div class="social-links">
-                            <a href="https://x.com/Manda_YEAH" target="_blank" rel="noopener noreferrer" title="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
-                        </div>
-                    </div>
-                    
-                    <!-- Player 3: KriegerBlue -->
-                    <div class="squad-member-container">
-                        <div class="pc-card-wrapper">
-                            <section class="pc-card">
-                                <div class="pc-inside">
-                                    <div class="pc-shine"></div><div class="pc-glare"></div>
-                                    <div class="pc-content pc-avatar-content">
-                                        <img class="avatar" src="images/team/kriegerblue.webp" alt="KriegerBlue avatar" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='https://placehold.co/400x400/121217/ff6f24?text=KriegerBlue'">
-                                    </div>
-                                    <div class="pc-content">
-                                        <div class="pc-details">
-                                            <h3>KriegerBlue</h3>
-                                 
-                                        </div>
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-                        <div class="social-links">
-                             <a href="https://www.twitch.tv/kriegerblue" target="_blank" rel="noopener noreferrer" title="Twitch"><i class="fa-brands fa-twitch"></i></a>
-                             <a href="https://x.com/KriegerBlue" target="_blank" rel="noopener noreferrer" title="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
-                             <a href="https://www.tiktok.com/@kriegerblue?lang=de-DE" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-                             <a href="https://www.instagram.com/krieger.blue/?hl=de" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                        </div>
-                    </div>
-                    
-                    <!-- Coach: TonyQuartz -->
-                    <div class="squad-member-container">
-                        <div class="pc-card-wrapper">
-                            <section class="pc-card">
-                                <div class="pc-inside">
-                                    <div class="pc-shine"></div><div class="pc-glare"></div>
-                                    <div class="pc-content pc-avatar-content">
-                                        <img class="avatar" src="images/team/tonyquartz.webp" alt="TonyQuartz avatar" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='https://placehold.co/400x400/121217/ff6f24?text=TonyQuartz'">
-                                    </div>
-                                    <div class="pc-content">
-                                        <div class="pc-details">
-                                            <h3>TonyQuartz</h3>
-                                            <p>Head Coach</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </section>
-                        </div>
-                        <div class="social-links">
-                            <!-- Populated when available -->
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-    
-
+        <div class="scrolly-steps" aria-hidden="true"><span></span><span></span></div>
+    </div>
     </main>
 
     <footer class="site-footer"></footer> <!-- Populated by main.js -->
 
-    <script src="js/profile-card.js"></script>
     <script src="js/main.js"></script>
-    <script src="js/features.js"></script>
+    <script src="js/sheet.js"></script>
 
 </body>
 </html>

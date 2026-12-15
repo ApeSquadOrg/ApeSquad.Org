@@ -43,497 +43,91 @@
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Ayuthaya&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800;900&family=Saira+Condensed:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=2026121002">
+    <link rel="stylesheet" href="/css/style.css?v=2026121106">
 
-    <!-- PAGE-SPECIFIC 3-COLUMN CREATOR STYLES -->
-    <style>
-        /* Hero Section */
-        #creators-hero {
-            position: relative;
-            min-height: 56vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 7rem 2rem 4rem 2rem;
-            overflow: hidden;
-            background: var(--midnight-black);
-            margin-top: -85px;
-        }
 
-        .hero-background-image {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-
-        .hero-background-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            filter: brightness(0.35) contrast(1.15);
-        }
-
-        .hero-background-image::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(circle at center, rgba(7, 7, 9, 0.35) 0%, rgba(7, 7, 9, 0.95) 100%),
-                        linear-gradient(180deg, transparent 60%, var(--midnight-black) 100%);
-        }
-
-        #creators-hero .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 860px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.25rem;
-            padding-top: 50px;
-        }
-
-        #creators-hero h2 {
-            font-size: clamp(3.4rem, 7.5vw, 6.2rem);
-            margin-bottom: 0.25rem;
-            line-height: 0.88;
-        }
-
-        .creators-intro {
-            font-size: 1.15rem;
-            color: #d1d1dc;
-            max-width: 62ch;
-            margin: 0 auto;
-            line-height: 1.6;
-        }
-
-        /* 3-Column Grid */
-        .showcase-grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.75rem;
-            margin-top: 2.5rem;
-            width: 100%;
-        }
-
-        @media (max-width: 1100px) {
-            .showcase-grid-3 {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 720px) {
-            .showcase-grid-3 {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Creator Card */
-        .creator-card {
-            background: var(--surface-card);
-            border: 1px solid var(--surface-border);
-            border-radius: 12px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .creator-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--pure-white);
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.9), 0 0 25px rgba(255, 111, 36, 0.25);
-        }
-
-        /* Compact Info Header */
-        .creator-info {
-            padding: 1.75rem 1.5rem 1.25rem 1.5rem;
-            background: linear-gradient(180deg, #15151c 0%, #101015 100%);
-            border-bottom: 1px solid var(--surface-border);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .creator-avatar-wrap {
-            position: relative;
-            margin-bottom: 0.85rem;
-        }
-
-        .creator-avatar {
-            width: 86px;
-            height: 86px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2.5px solid #ffffff;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.8), 0 0 16px rgba(217, 39, 127, 0.35);
-            display: block;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-
-        .creator-card:hover .creator-avatar {
-            transform: scale(1.05);
-            border-color: var(--jersey-orange);
-        }
-
-        .creator-role-badge {
-            font-family: var(--font-body);
-            font-size: 0.75rem;
-            font-weight: 900;
-            letter-spacing: 1.5px;
-            color: var(--jersey-orange);
-            text-transform: uppercase;
-            margin-bottom: 0.25rem;
-        }
-
-        .creator-name h3 {
-            font-size: 2rem;
-            margin: 0.1rem 0 0.5rem 0;
-            color: var(--pure-white);
-            line-height: 0.95;
-        }
-
-        /* Platform Badges */
-        .platform-tag {
-            font-family: var(--font-body);
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 3px 10px;
-            border-radius: 50px;
-            text-transform: uppercase;
-            margin-bottom: 1.15rem;
-        }
-
-        .tag-twitch {
-            color: #ffffff;
-            background: rgba(145, 70, 255, 0.18);
-            border: 1px solid rgba(145, 70, 255, 0.5);
-        }
-
-        .tag-twitch i {
-            color: #bf94ff;
-        }
-
-        .tag-youtube {
-            color: #ffffff;
-            background: rgba(255, 0, 0, 0.16);
-            border: 1px solid rgba(255, 0, 0, 0.45);
-        }
-
-        .tag-youtube i {
-            color: #ff4e4e;
-        }
-
-        /* Compact Socials */
-        .creator-socials {
-            display: flex;
-            justify-content: center;
-            gap: 0.85rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .creator-socials a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: #191922;
-            border: 1px solid var(--surface-border);
-            color: #d8d8e5;
-            font-size: 1rem;
-            transition: all 0.2s ease;
-            text-decoration: none;
-        }
-
-        .creator-socials a:hover {
-            background: var(--jersey-gradient-h);
-            border-color: transparent;
-            color: #ffffff;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 14px rgba(255, 111, 36, 0.5);
-        }
-
-        /* 16:9 Stream Frame */
-        .stream-wrapper {
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background: #000000;
-            position: relative;
-        }
-
-        .stream-wrapper iframe {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        /* Recruitment Banner */
-        .partner-cta-card {
-            background: linear-gradient(135deg, rgba(97, 33, 158, 0.18) 0%, rgba(217, 39, 127, 0.12) 50%, rgba(255, 111, 36, 0.18) 100%), var(--surface-card);
-            border: 1.5px solid var(--surface-border);
-            border-radius: 12px;
-            padding: 3.5rem 2rem;
-            text-align: center;
-            margin-top: 3.5rem;
-            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.85);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.25rem;
-        }
-
-        .partner-cta-card h3 {
-            font-size: clamp(2.2rem, 4vw, 3.2rem);
-            color: #ffffff;
-            margin-bottom: 0.25rem;
-        }
-
-        .partner-cta-card p {
-            max-width: 64ch;
-            color: #c4c4d2;
-            font-size: 1.1rem;
-            margin: 0;
-        }
-    </style>
 </head>
 <body>
 
     <header class="navbar"></header> <!-- Populated by main.js -->
 
     <main>
+        <div class="scrolly" data-scrolly style="--steps: 5;">
+        <section class="sheet" aria-labelledby="creators-title">
+            <div class="sheet-bar sheet-bar--top"><span><span class="on">Creators</span></span><span>2 signed &middot; 3 creators</span></div>
 
-        <!-- ====================================================== -->
-        <!-- 1. HERO BANNER                                         -->
-        <!-- ====================================================== -->
-        <section id="creators-hero">
-            <div class="hero-background-image">
-                <img src="/images/backgrounds/tidal-survival.png" alt="Ape Squad Content" loading="eager" decoding="async">
-            </div>
-            
-            <div class="hero-content">
-                <div class="hero-tagline-badge">
-                    <span>PARTNERED</span>
-                    <span class="tagline-dot">•</span>
-                    <span>CREATORS</span>
+            <div class="sheet-body creators-body">
+                <div class="about-left">
+                    <div>
+                        <h1 id="creators-title" class="mega">Partner<br>creators</h1>
+                        <p class="sheet-intro">Our signed talent and the content creators who represent Ape Squad, from tournament casting to movement and gameplay videos.</p>
+                    </div>
+                    <div class="creator-now" aria-live="polite">
+                        <div class="feature-cap" data-tab-for="dread"><img src="/images/staff/dread.webp" alt="" decoding="async">
+                            <div><h2>Dread</h2><span class="role">Signed talent &middot; Caster</span></div>
+                            <div class="ilinks"><a href="https://www.twitch.tv/dreadalicious" target="_blank" rel="noopener noreferrer" aria-label="Dread on Twitch"><i class="fa-brands fa-twitch" aria-hidden="true"></i></a><a href="https://www.youtube.com/@dreadalicious" target="_blank" rel="noopener noreferrer" aria-label="Dread on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a><a href="https://x.com/Dreadalicious_" target="_blank" rel="noopener noreferrer" aria-label="Dread on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a></div></div>
+                        <div class="feature-cap" data-tab-for="merch" hidden><img src="/images/staff/merch.webp" alt="" decoding="async">
+                            <div><h2>Merch</h2><span class="role">Signed talent &middot; Caster</span></div>
+                            <div class="ilinks"><a href="https://www.twitch.tv/onlymerch" target="_blank" rel="noopener noreferrer" aria-label="Merch on Twitch"><i class="fa-brands fa-twitch" aria-hidden="true"></i></a><a href="https://www.youtube.com/@OnlyMerchTV" target="_blank" rel="noopener noreferrer" aria-label="Merch on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></div></div>
+                        <div class="feature-cap" data-tab-for="luiboolin" hidden><img src="/images/staff/luiboolin.webp" alt="" decoding="async">
+                            <div><h2>LuiBoolin</h2><span class="role">Content creator</span></div>
+                            <div class="ilinks"><a href="https://www.twitch.tv/luiboolin" target="_blank" rel="noopener noreferrer" aria-label="LuiBoolin on Twitch"><i class="fa-brands fa-twitch" aria-hidden="true"></i></a><a href="https://www.youtube.com/@LuiBoolin" target="_blank" rel="noopener noreferrer" aria-label="LuiBoolin on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></div></div>
+                        <div class="feature-cap" data-tab-for="consumetheburger" hidden><img src="/images/staff/consumetheburger.webp" alt="" decoding="async">
+                            <div><h2>Consume<wbr>The<wbr>Burger</h2><span class="role">Content creator</span></div>
+                            <div class="ilinks"><a href="https://www.youtube.com/@consumetheburger" target="_blank" rel="noopener noreferrer" aria-label="ConsumeTheBurger on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></div></div>
+                        <div class="feature-cap" data-tab-for="truce" hidden><img src="/images/staff/truce.webp" alt="" decoding="async">
+                            <div><h2>Truce</h2><span class="role">Content creator</span></div>
+                            <div class="ilinks"><a href="https://www.youtube.com/@BrianTruce" target="_blank" rel="noopener noreferrer" aria-label="Truce on YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a><a href="https://x.com/TruceBrian" target="_blank" rel="noopener noreferrer" aria-label="Truce on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a><a href="https://www.tiktok.com/@fpstruce" target="_blank" rel="noopener noreferrer" aria-label="Truce on TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a></div></div>
+                    </div>
+                    <div class="idx" role="tablist" aria-label="Creators" data-tabs>
+                        <button type="button" role="tab" id="tab-dread" aria-controls="dread" aria-selected="true"><span class="n">01</span><span class="t">Dread</span><span class="m">Signed talent</span></button>
+                        <button type="button" role="tab" id="tab-merch" aria-controls="merch" aria-selected="false" tabindex="-1"><span class="n">02</span><span class="t">Merch</span><span class="m">Signed talent</span></button>
+                        <button type="button" role="tab" id="tab-luiboolin" aria-controls="luiboolin" aria-selected="false" tabindex="-1"><span class="n">03</span><span class="t">LuiBoolin</span><span class="m">Content creator</span></button>
+                        <button type="button" role="tab" id="tab-consumetheburger" aria-controls="consumetheburger" aria-selected="false" tabindex="-1"><span class="n">04</span><span class="t">Consume<wbr>The<wbr>Burger</span><span class="m">Content creator</span></button>
+                        <button type="button" role="tab" id="tab-truce" aria-controls="truce" aria-selected="false" tabindex="-1"><span class="n">05</span><span class="t">Truce</span><span class="m">Content creator</span></button>
+                    </div>
                 </div>
 
-                <h2 class="glitch" data-text="PARTNER CREATORS">PARTNER CREATORS</h2>
-                
-                <p class="creators-intro">
-                    The official tournament broadcasters, movement specialists, and content creators of Ape Squad.
-                </p>
+                <div class="creators-stage">
+                    <div class="panels">
+                        <article id="dread" class="feature" role="tabpanel" aria-labelledby="tab-dread">
+                            <div class="feature-media"><div class="embed"><iframe src="https://player.twitch.tv/?channel=dreadalicious&parent=localhost&parent=127.0.0.1&parent=apesquad.org&parent=apesquad.gg&muted=true" title="Dread live on Twitch" allowfullscreen loading="lazy"></iframe></div></div>
+                            <div class="feature-foot"><a class="sheet-link" href="https://www.twitch.tv/dreadalicious" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-twitch" aria-hidden="true"></i> Watch on Twitch</a></div>
+                        </article>
+                        <article id="merch" class="feature" role="tabpanel" aria-labelledby="tab-merch" hidden>
+                            <div class="feature-media"><div class="embed"><iframe data-src="https://player.twitch.tv/?channel=onlymerch&parent=localhost&parent=127.0.0.1&parent=apesquad.org&parent=apesquad.gg&muted=true" title="Merch live on Twitch" allowfullscreen loading="lazy"></iframe></div></div>
+                            <div class="feature-foot"><a class="sheet-link" href="https://www.twitch.tv/onlymerch" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-twitch" aria-hidden="true"></i> Watch on Twitch</a></div>
+                        </article>
+                        <article id="luiboolin" class="feature" role="tabpanel" aria-labelledby="tab-luiboolin" hidden>
+                            <div class="feature-media"><div class="embed"><iframe data-src="https://player.twitch.tv/?channel=luiboolin&parent=localhost&parent=127.0.0.1&parent=apesquad.org&parent=apesquad.gg&muted=true" title="LuiBoolin live on Twitch" allowfullscreen loading="lazy"></iframe></div></div>
+                            <div class="feature-foot"><a class="sheet-link" href="https://www.twitch.tv/luiboolin" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-twitch" aria-hidden="true"></i> Watch on Twitch</a></div>
+                        </article>
+                        <article id="consumetheburger" class="feature" role="tabpanel" aria-labelledby="tab-consumetheburger" hidden>
+                            <div class="feature-media"><div class="embed"><iframe data-src="https://www.youtube.com/embed/BqdgkODEJwI?si=gAiGNVz1irv8PD3K" title="ConsumeTheBurger featured video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
+                            <div class="feature-foot"><a class="sheet-link" href="https://www.youtube.com/@consumetheburger" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> Visit channel</a></div>
+                        </article>
+                        <article id="truce" class="feature" role="tabpanel" aria-labelledby="tab-truce" hidden>
+                            <div class="feature-media"><div class="embed"><iframe data-src="https://www.youtube.com/embed/WIbeQPfrIHg?si=cywz4EYfDgs3FFw5" title="Truce featured movement video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></div>
+                            <div class="feature-foot"><a class="sheet-link" href="https://www.youtube.com/@BrianTruce" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> Visit channel</a></div>
+                        </article>
+                    </div>
+                </div>
             </div>
+
+            <div class="sheet-bar sheet-bar--foot"><span>Ape Squad creator network</span><span>Creators</span></div>
         </section>
-
-
-        <!-- ====================================================== -->
-        <!-- 2. CREATORS GRID (ROWS OF 3)                           -->
-        <!-- ====================================================== -->
-        <section id="stream-showcase" class="content-curtain">
-            <div class="container" style="max-width: 1400px;">
-                <div class="compact-header">
-
-                </div>
-
-                <div class="showcase-grid-3">
-
-                    <!-- === 1. DREAD === -->
-                    <div class="creator-card">
-                        <div class="creator-info">
-                            <div class="creator-avatar-wrap">
-                                <img src="/images/staff/dread.webp" alt="Dread Avatar" class="creator-avatar" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/200x200/121217/d9277f?text=Dread'">
-                            </div>
-
-                            <span class="creator-role-badge">Content Creator // Caster</span>
-                            <div class="creator-name">
-                                <h3>DREAD</h3>
-                            </div>
-                            
-                            <span class="platform-tag tag-twitch"><i class="fa-brands fa-twitch"></i> Twitch Partner</span>
-                            
-                            <div class="creator-socials">
-                                <a href="https://www.twitch.tv/dreadalicious" target="_blank" rel="noopener noreferrer" title="Twitch"><i class="fa-brands fa-twitch"></i></a>
-                                <a href="https://www.youtube.com/@dreadalicious" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                                <a href="https://x.com/Dreadalicious_" target="_blank" rel="noopener noreferrer" title="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
-                            </div>
-                            
-                            <a href="https://www.twitch.tv/dreadalicious" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width: 100%;">
-                                <i class="fa-brands fa-twitch"></i> Watch Stream
-                            </a>
-                        </div>
-
-                        <div class="stream-wrapper">
-                            <iframe
-                                src="https://player.twitch.tv/?channel=dreadalicious&parent=localhost&parent=127.0.0.1&parent=apesquad.org&parent=apesquad.gg&muted=true"
-                                allowfullscreen
-                                loading="lazy">
-                            </iframe>
-                        </div>
-                    </div>
-
-                    <!-- === 2. MERCH === -->
-                    <div class="creator-card">
-                        <div class="creator-info">
-                            <div class="creator-avatar-wrap">
-                                <img src="/images/staff/merch.webp" alt="Merch Avatar" class="creator-avatar" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/200x200/121217/ff6f24?text=Merch'">
-                            </div>
-
-                            <span class="creator-role-badge">Content Creator // Caster</span>
-                            <div class="creator-name">
-                                <h3>MERCH</h3>
-                            </div>
-
-                            <span class="platform-tag tag-twitch"><i class="fa-brands fa-twitch"></i> Twitch Partner</span>
-                            
-                            <div class="creator-socials">
-                                <a href="https://www.twitch.tv/onlymerch" target="_blank" rel="noopener noreferrer" title="Twitch"><i class="fa-brands fa-twitch"></i></a>
-                                <a href="https://www.youtube.com/@OnlyMerchTV" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                            </div>
-                            
-                            <a href="https://www.twitch.tv/onlymerch" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width: 100%;">
-                                <i class="fa-brands fa-twitch"></i> Watch Stream
-                            </a>
-                        </div>
-
-                        <div class="stream-wrapper">
-                            <iframe
-                                src="https://player.twitch.tv/?channel=onlymerch&parent=localhost&parent=127.0.0.1&parent=apesquad.org&parent=apesquad.gg&muted=true"
-                                allowfullscreen
-                                loading="lazy">
-                            </iframe>
-                        </div>
-                    </div>
-
-                    <!-- === 4. LUIBOOLIN === -->
-                    <div class="creator-card">
-                        <div class="creator-info">
-                            <div class="creator-avatar-wrap">
-                                <img src="/images/staff/luiboolin.webp" alt="LuiBoolin Avatar" class="creator-avatar" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/200x200/121217/ff6f24?text=LuiBoolin'">
-                            </div>
-
-                            <span class="creator-role-badge">Content Creator</span>
-                            <div class="creator-name">
-                                <h3>LUIBOOLIN</h3>
-                            </div>
-
-                            <span class="platform-tag tag-twitch"><i class="fa-brands fa-twitch"></i> Twitch Partner</span>
-                            
-                            <div class="creator-socials">
-                                <a href="https://www.twitch.tv/luiboolin" target="_blank" rel="noopener noreferrer" title="Twitch"><i class="fa-brands fa-twitch"></i></a>
-                                <a href="https://www.youtube.com/@LuiBoolin" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                            </div>
-                            
-                            <a href="https://www.twitch.tv/luiboolin" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width: 100%;">
-                                <i class="fa-brands fa-twitch"></i> Watch Stream
-                            </a>
-                        </div>
-
-                        <div class="stream-wrapper">
-                            <iframe
-                                src="https://player.twitch.tv/?channel=luiboolin&parent=localhost&parent=127.0.0.1&parent=apesquad.org&parent=apesquad.gg&muted=true"
-                                allowfullscreen
-                                loading="lazy">
-                            </iframe>
-                        </div>
-                    </div>
-
-                    <!-- === 5. CONSUMETHEBURGER === -->
-                    <div class="creator-card">
-                        <div class="creator-info">
-                            <div class="creator-avatar-wrap">
-                                <img src="/images/staff/consumetheburger.webp" alt="ConsumeTheBurger Avatar" class="creator-avatar" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/200x200/121217/ff6f24?text=Burger'">
-                            </div>
-
-                            <span class="creator-role-badge">Content Creator</span>
-                            <div class="creator-name">
-                                <h3>consumetheburger</h3>
-                            </div>
-
-                            <span class="platform-tag tag-youtube"><i class="fa-brands fa-youtube"></i> YouTube Creator</span>
-                            
-                            <div class="creator-socials">
-                                <a href="https://www.youtube.com/@consumetheburger" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                            </div>
-                            
-                            <a href="https://www.youtube.com/@consumetheburger" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width: 100%;">
-                                <i class="fa-brands fa-youtube"></i> Visit Channel
-                            </a>
-                        </div>
-
-                        <div class="stream-wrapper">
-                            <iframe
-                                src="https://www.youtube.com/embed/BqdgkODEJwI?si=gAiGNVz1irv8PD3K"
-                                title="ConsumeTheBurger Featured Video"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen
-                                loading="lazy">
-                            </iframe>
-                        </div>
-                    </div>
-
-                    <!-- === 6. TRUCE === -->
-                    <div class="creator-card">
-                        <div class="creator-info">
-                            <div class="creator-avatar-wrap">
-                                <img src="/images/staff/truce.webp" alt="Truce Avatar" class="creator-avatar" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/200x200/121217/d9277f?text=Truce'">
-                            </div>
-
-                            <span class="creator-role-badge">Content Creator</span>
-                            <div class="creator-name">
-                                <h3>TRUCE</h3>
-                            </div>
-
-                            <span class="platform-tag tag-youtube"><i class="fa-brands fa-youtube"></i> YouTube Creator</span>
-                            
-                            <div class="creator-socials">
-                                <a href="https://www.youtube.com/@BrianTruce" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                                <a href="https://x.com/TruceBrian" target="_blank" rel="noopener noreferrer" title="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
-                                <a href="https://www.tiktok.com/@fpstruce" target="_blank" rel="noopener noreferrer" title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-                            </div>
-                            
-                            <a href="https://www.youtube.com/@BrianTruce" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width: 100%;">
-                                <i class="fa-brands fa-youtube"></i> Visit Channel
-                            </a>
-                        </div>
-
-                        <div class="stream-wrapper">
-                            <iframe
-                                src="https://www.youtube.com/embed/WIbeQPfrIHg?si=cywz4EYfDgs3FFw5"
-                                title="Truce Featured Movement Video"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen
-                                loading="lazy">
-                            </iframe>
-                        </div>
-                    </div>
-                    
-                </div>
-            </div>
-        </section>
-
+        <div class="scrolly-steps" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
     </main>
 
     <footer class="site-footer"></footer> <!-- Populated by main.js -->
 
     <!-- Scripts -->
     <script src="js/main.js"></script>
-    <script src="js/features.js"></script>
+    <script src="js/sheet.js"></script>
 </body>
 </html>

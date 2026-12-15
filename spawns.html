@@ -53,11 +53,11 @@
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Ayuthaya&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800;900&family=Saira+Condensed:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <!-- Master Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=2026121002">
+    <link rel="stylesheet" href="/css/style.css?v=2026121106">
     
     <style>
         /* ==========================================================================
@@ -322,7 +322,7 @@
         }
 
         .sidebar-header .eyebrow-mini {
-            font-family: var(--font-body);
+            font-family: var(--font-ui);
             font-size: 0.65rem;
             font-weight: 900;
             letter-spacing: 2px;
@@ -572,7 +572,7 @@
             color: #b8b8c4;
             padding: 3px 8px;
             border-radius: 4px;
-            font-family: var(--font-body);
+            font-family: var(--font-ui);
             font-size: 0.65rem;
             font-weight: 800;
             cursor: pointer;
@@ -599,7 +599,7 @@
             border: 1px solid var(--surface-border);
             color: var(--pure-white);
             cursor: pointer;
-            font-family: var(--font-body);
+            font-family: var(--font-ui);
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.6px;
@@ -1146,7 +1146,7 @@
     <header id="tactical-hud-header" aria-label="Tactical Site Navigation HUD">
         <div class="container">
             <a href="https://apesquad.org" class="logo">
-                <img src="/images/logo.webp" alt="Ape Squad Logo" onerror="this.onerror=null;this.src='images/logo.webp';">
+                <img src="/images/brand/logo-white.webp" alt="Ape Squad Logo" onerror="this.onerror=null;this.src='images/brand/logo-white.webp';">
             </a>
 
             <button class="mobile-nav-toggle" aria-controls="primary-navigation" aria-expanded="false" title="Pin / Unpin Site Navigation HUD">
@@ -1290,7 +1290,7 @@
 
                 <!-- LOGO -->
                 <a href="/" class="sidebar-logo">
-                    <img src="images/logo.webp" alt="Ape Squad Home">
+                    <img src="images/brand/logo-white.webp" alt="Ape Squad Home">
                 </a>
 
                 <!-- YOUTUBE CTA BUTTON -->
@@ -1359,7 +1359,7 @@
                 if (logoImg) {
                     logoImg.onerror = () => {
                         logoImg.onerror = null;
-                        logoImg.src = 'images/logo.webp';
+                        logoImg.src = 'images/brand/logo-white.webp';
                     };
                 }
 
@@ -2412,7 +2412,7 @@
                     // Draw Callout Label if set
                     if (data.label) {
                         outCtx.save();
-                        outCtx.font = 'bold 20px Anton, Impact, sans-serif';
+                        outCtx.font = '800 20px "Saira Condensed", Impact, sans-serif';
                         const textMetrics = outCtx.measureText(data.label);
                         const padX = 10;
                         const boxW = textMetrics.width + padX * 2;
@@ -2436,7 +2436,7 @@
                 // 4. Add Subtle Ape Squad Watermark Tag
                 outCtx.save();
                 const badgeText = `APE SQUAD ESPORTS • ${this.currentMap.toUpperCase()} STRAT`;
-                outCtx.font = 'bold 22px Anton, Impact, sans-serif';
+                outCtx.font = '800 22px "Saira Condensed", Impact, sans-serif';
                 const wmWidth = outCtx.measureText(badgeText).width + 36;
                 const wmX = outCanvas.width - wmWidth - 24;
                 const wmY = outCanvas.height - 58;

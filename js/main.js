@@ -182,123 +182,76 @@ const App = {
      * Links are ON if pageUrl has a link; OFF (unclickable) if pageUrl is blank.
      */
     initTournaments() {
-        const showcaseContainer = document.querySelector('.showcase-container');
-        const gridContainer = document.querySelector('.tournaments-grid');
+        // Events page: a filter list and event index on the left, an even grid of events on the right.
+        const grid = document.querySelector('[data-events-grid]');
+        const index = document.querySelector('[data-events-index]');
+        const filters = document.querySelector('[data-events-filters]');
+        if (!grid) return;
 
-        if (!showcaseContainer && !gridContainer) return;
-
-        fetch('./tournaments.csv')
+        fetch('/data/tournaments.csv')
             .then(response => {
                 if (!response.ok) throw new Error("HTTP error fetching tournaments.csv");
                 return response.text();
             })
             .then(csvText => {
                 const tournaments = this.parseTournamentsCSV(csvText);
+                const slug = (s) => (s || 'event').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+                const ext = ' target="_blank" rel="noopener noreferrer"';
 
-                let showcaseHTML = '';
-                let gridHTML = '';
-
-                tournaments.forEach(t => {
-                    // Check if you wrote a custom page link in the CSV
-                    const hasCustomPage = Boolean(t.links && t.links.pageUrl && t.links.pageUrl.trim() !== '');
-
-                    // Only generate the clickable overlay if there is a real link
-                    const coverLinkHTML = hasCustomPage 
-                        ? `<a href="${t.links.pageUrl}" class="card-link-cover" aria-label="View details for ${t.title}"></a>` 
-                        : '';
-
-                    // 1. BUTTONS (VOD / Live / or your Custom Page link)
-                    let buttonsHTML = '';
+                const vodLinks = (t) => {
                     if (t.media.vods && t.media.vods.length > 0) {
-                        t.media.vods.forEach(v => {
-                            buttonsHTML += `<a href="${v.url}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube icon-youtube"></i> ${v.label} VOD</a>`;
-                        });
-                    } else if (t.media.watchLiveUrl) {
-                        buttonsHTML = `<a href="${t.media.watchLiveUrl}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-play icon-twitch"></i> Watch Live</a>`;
-                    } else if (t.media.watchVodUrl) {
-                        buttonsHTML = `<a href="${t.media.watchVodUrl}" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube icon-youtube"></i> Watch VOD</a>`;
-                    } else if (hasCustomPage) {
-                        // Only show "View Details" button if you provided a custom page URL
-                        buttonsHTML = `<a href="${t.links.pageUrl}" class="btn btn-secondary"><i class="fa-solid fa-scroll icon-info"></i> View Details</a>`;
+                        return t.media.vods.map(v => `<a href="${v.url}" class="ec-link"${ext}><i class="fa-brands fa-youtube" aria-hidden="true"></i> ${v.label} VOD</a>`).join('');
                     }
+                    if (t.media.watchLiveUrl) return `<a href="${t.media.watchLiveUrl}" class="ec-link"${ext}><i class="fa-solid fa-play" aria-hidden="true"></i> Watch live</a>`;
+                    if (t.media.watchVodUrl) return `<a href="${t.media.watchVodUrl}" class="ec-link"${ext}><i class="fa-brands fa-youtube" aria-hidden="true"></i> Watch VOD</a>`;
+                    return '';
+                };
+                const champions = (t) => (t.status === 'completed' && t.winners.length > 0)
+                    ? t.winners.map(w => (w.region && w.region !== 'Global') ? `<span><em>${w.region}</em> ${w.team}</span>` : `<span>${w.team}</span>`).join('')
+                    : '';
 
-                    // 2. FEATURED SHOWCASE
-                    if (showcaseContainer && t.featured) {
-                        let badgeText = t.tags && t.tags.length > 0 ? t.tags[0] : 'Featured Event';
-                        let showcaseActionBtn = hasCustomPage 
-                            ? `<div class="card-actions"><a href="${t.links.pageUrl}" class="btn btn-primary">ENTER ARENA <i class="fa-solid fa-arrow-right"></i></a></div>`
-                            : (buttonsHTML ? `<div class="card-actions">${buttonsHTML}</div>` : '');
+                let tiles = '';
+                let list = '';
+                const counts = {};
+                tournaments.forEach((t, i) => {
+                    const n = String(i + 1).padStart(2, '0');
+                    // Filters group by kind of event: invitationals and championships count as tournaments.
+                    // The exact format (e.g. "Invitational") still shows under each event.
+                    const TOURNAMENT_KINDS = ['tournament', 'invitational', 'championship'];
+                    let type = slug(t.format);
+                    let label = t.format;
+                    if (TOURNAMENT_KINDS.includes(type)) { type = 'tournament'; label = 'Tournament'; }
+                    counts[type] = counts[type] || { label, n: 0 };
+                    counts[type].n += 1;
 
-                        showcaseHTML += `
-                            <div class="tournament-showcase">
-                                <img src="${t.media.thumbnail}" alt="${t.title}" class="showcase-bg">
-                                <div class="showcase-badge"><i class="fa-solid fa-star"></i> ${badgeText}</div>
-                                ${coverLinkHTML}
-                                <div class="showcase-overlay">
-                                    <div class="hc-content-wrapper" style="max-width: 800px; width: 100%;">
-                                        <h3 class="showcase-content">${t.title}</h3>
-                                        <div class="showcase-hover-content">
-                                            <div class="showcase-hover-inner">
-                                                <div class="showcase-meta">
-                                                    <span><i class="fa-solid fa-trophy"></i> ${t.format}</span>
-                                                    <span><i class="fa-solid fa-calendar-days"></i> ${t.dates.display}</span>
-                                                </div>
-                                                <p class="showcase-desc">${t.media.description}</p>
-                                                ${showcaseActionBtn}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>`;
-                    } 
-                    
-                    // 3. ARCHIVE GRID CARDS
-                    if (gridContainer && !t.featured) {
-                        let winnersBoxHTML = '';
-                        if (t.status === 'completed') {
-                            let winnersHTML = '';
-                            if (t.winners && t.winners.length > 0) {
-                                winnersHTML = t.winners.map(w => {
-                                    if (w.region && w.region !== 'Global') {
-                                        return `<div class="sc-winner-row"><span class="sc-region">${w.region}</span><span class="sc-team"><i class="fa-solid fa-crown"></i> ${w.team}</span></div>`;
-                                    } else {
-                                        return `<div class="sc-winner-row justify-center"><span class="sc-team"><i class="fa-solid fa-crown"></i> ${w.team}</span></div>`;
-                                    }
-                                }).join('');
-                            } else {
-                                winnersHTML = `<div class="sc-winner-row justify-center"><span class="sc-team" style="color:#888;">RESULTS PENDING</span></div>`;
-                            }
+                    const page = (t.links && t.links.pageUrl && t.links.pageUrl.trim() !== '') ? t.links.pageUrl : '';
+                    const firstVod = (t.media.vods && t.media.vods[0]) ? t.media.vods[0].url : (t.media.watchVodUrl || t.media.watchLiveUrl || '');
+                    const href = page || firstVod;
+                    const hrefAttr = href ? `href="${href}"${page ? '' : ext}` : '';
+                    const cta = page ? '<i class="fa-solid fa-trophy" aria-hidden="true"></i> View event' : '<i class="fa-brands fa-youtube" aria-hidden="true"></i> Watch VOD';
+                    const champs = champions(t);
+                    const img = `<img src="${t.media.thumbnail}" alt="${t.title}" loading="lazy" decoding="async">`;
 
-                            winnersBoxHTML = `
-                                <div class="sc-winners-box">
-                                    <div class="sc-winners-label">CHAMPIONS</div>
-                                    ${winnersHTML}
-                                </div>`;
-                        }
-
-                        gridHTML += `
-                            <div class="stats-card">
-                                <div class="sc-image">
-                                    <img src="${t.media.thumbnail}" alt="${t.title}">
-                                    ${coverLinkHTML}
-                                </div>
-                                <div class="sc-content">
-                                    <h4 class="sc-title">${t.title}</h4>
-                                    <div class="sc-meta">
-                                        <span><i class="fa-regular fa-calendar"></i> ${t.dates.display}</span>
-                                        <span><i class="fa-solid fa-gamepad"></i> ${t.format}</span>
-                                    </div>
-                                    ${winnersBoxHTML}
-                                    <p class="hc-desc" style="margin-bottom: 1rem; flex-grow: 1;">${t.media.description}</p>
-                                    ${buttonsHTML ? `<div class="sc-actions">${buttonsHTML}</div>` : ''}
-                                </div>
-                            </div>`;
-                    }
-
+                    tiles += `
+                        <article class="tile tile--wide" data-type="${type}">
+                            ${href ? `<a class="tile-img" ${hrefAttr} aria-label="${t.title}">${img}<span class="tile-cta">${cta}</span></a>` : `<div class="tile-img">${img}</div>`}
+                            <div class="tile-cap">
+                                <span class="n">${n}</span>
+                                <h2>${page ? `<a href="${page}">${t.title}</a>` : t.title}</h2>
+                                <span class="tile-meta">${t.format} &middot; ${t.dates.display}</span>
+                                ${champs ? `<span class="ec-champs">${champs}</span>` : ''}
+                                ${vodLinks(t) ? `<div class="ec-links-row">${vodLinks(t)}</div>` : ''}
+                            </div>
+                        </article>`;
+                    list += `<li data-type="${type}"><a ${hrefAttr || ''}><span class="n">${n}</span>${t.title}</a></li>`;
                 });
 
-                if (showcaseContainer) showcaseContainer.innerHTML = showcaseHTML;
-                if (gridContainer) gridContainer.innerHTML = gridHTML;
+                grid.innerHTML = tiles;
+                if (index) index.innerHTML = list;
+                if (filters) {
+                    filters.innerHTML = `<button type="button" data-filter="all" aria-pressed="true">All <span>${tournaments.length}</span></button>` +
+                        Object.entries(counts).map(([k, v]) => `<button type="button" data-filter="${k}" aria-pressed="false">${v.label} <span>${v.n}</span></button>`).join('');
+                }
 
                 this.initPageTransitions();
             })
@@ -341,7 +294,7 @@ const App = {
      */
     initPageTransitions() {
         const allLinks = document.querySelectorAll(
-            'a[href]:not([href^="#"]):not([href^="mailto:"]):not([target="_blank"])'
+            'a[href]:not([href^="#"]):not([href^="mailto:"]):not([target="_blank"]):not([data-art])'
         );
 
         allLinks.forEach(link => {

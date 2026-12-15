@@ -43,106 +43,119 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Ayuthaya&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800;900&family=Saira+Condensed:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="style.css?v=2026121002">
+    <link rel="stylesheet" href="/css/style.css?v=2026121106">
 
     <!-- TGM26 PHOTO SECTION -->
+
     <style>
-        .tgm-photos-grid {
-            display: grid;
-            grid-template-columns: repeat(6, minmax(0, 1fr));
-            gap: 10px;
+        /* ===== Homepage (no snap scrolling here) ===== */
+        main { --accent: var(--jersey-orange); --rule: rgba(255, 255, 255, 0.14); --dim: rgba(255, 255, 255, 0.58); }
+        main > section.content-curtain { padding-top: 0; padding-bottom: 0; }
+        main > section.content-curtain > .container { padding-top: 3.25rem; padding-bottom: 3.75rem; }
+        .home-bar { margin-bottom: 2rem; }
+        .home-mega { font-family: var(--font-headline); font-weight: 900; text-transform: uppercase; line-height: 0.8; letter-spacing: 0.01em; text-align: left; margin: 0; font-size: clamp(3.6rem, 7vw, 6.5rem); color: var(--pure-white); }
+        .home-intro { margin: 1rem 0 0 0; max-width: 42ch; font-size: 1.02rem; line-height: 1.55; color: var(--dim); }
+
+        /* Media: index on the left, a rotating preview on the right */
+        .hm-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 3rem; align-items: stretch; }
+        .hm-left { display: flex; flex-direction: column; justify-content: space-between; gap: 1.75rem; }
+        .hm-left .sheet-link { align-self: flex-start; }
+        .hm-left .idx > button { grid-template-columns: 2.6rem minmax(0, 1fr) auto; row-gap: 0; }
+        .idx .bar { grid-column: 1 / -1; display: block; height: 2px; margin-top: 0.6rem; position: relative; overflow: hidden; }
+        .is-auto [aria-selected="true"] .bar { background: var(--rule); }
+        .is-auto [aria-selected="true"] .bar::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(0); animation: hm-progress var(--hm-dur, 6s) linear forwards; }
+        .is-paused .is-auto [aria-selected="true"] .bar::after,
+        .is-offscreen .is-auto [aria-selected="true"] .bar::after { animation-play-state: paused; }
+        @keyframes hm-progress { to { transform: scaleX(1); } }
+        .hm-slide { display: flex; flex-direction: column; gap: 1rem; }
+        .hm-visual { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+        .hm-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; background: var(--midnight-black); }
+        .hm-strip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hm-blur { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(36px) brightness(0.45); transform: scale(1.2); }
+        .hm-art { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4%; }
+        .hm-art img { aspect-ratio: 1 / 1; width: auto; object-fit: cover; display: block; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); }
+        .hm-art--one img { height: 82%; }
+        .hm-art--two img { height: 72%; }
+
+        /* Partners: thin logo banner */
+        .partners-banner { position: relative; z-index: 10; background: var(--midnight-black); border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+        .pb-inner { max-width: 1280px; margin: 0 auto; padding: 1.4rem 2rem; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 1rem 2.5rem; }
+        .pb-group { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 2.25rem; }
+        .pb-lab { font-family: var(--font-ui); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+        .pb-div { width: 1px; height: 2rem; background: var(--rule); }
+        .logo-slot { display: inline-flex; align-items: center; height: 2rem; font-family: var(--font-headline); font-weight: 900; font-size: 1.35rem; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255, 255, 255, 0.62); white-space: nowrap; }
+        .logo-slot.is-main { color: var(--pure-white); }
+        .logo-slot img { display: block; height: 100%; width: auto; max-width: 180px; object-fit: contain; filter: brightness(0) invert(1); opacity: 0.7; }
+        .logo-slot.is-main { height: 5.75rem; }
+        .logo-slot.is-main img { opacity: 1; }
+        .logo-slot--wide { height: 1.5rem; }
+        @media (max-width: 800px) {
+            .pb-div { display: none; }
+            .pb-inner, .pb-group { justify-content: center; text-align: center; gap: 0.6rem 1.5rem; }
+            .pb-lab { flex-basis: 100%; }
+            .logo-slot { font-size: 1.1rem; height: 1.6rem; }
+            .logo-slot.is-main { height: 4.5rem; }
         }
 
-        .tgm-photo {
-            position: relative;
-            display: block;
-            aspect-ratio: 2 / 3;
-            border-radius: 6px;
-            overflow: hidden;
-            background: var(--surface-card);
-            color: var(--pure-white);
+        /* About */
+        .ha-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 3rem; }
+        .ha-left { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+        .ha-left .home-intro { margin-top: 0; }
+        .ha-right { display: flex; flex-direction: column; gap: 2.25rem; }
+        .ha-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+        .ha-col { padding-top: 0.9rem; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 0.5rem; }
+        .ha-col .role { font-family: var(--font-ui); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+        .ha-col h3 { font-size: clamp(2rem, 3vw, 2.8rem); margin: 0; text-align: left; line-height: 0.9; }
+        .ha-col p { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--dim); max-width: none; }
+        .ha-link { align-self: flex-start; display: inline-block; margin-top: 0.1rem; padding-top: 0.6rem; font-family: var(--font-ui); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pure-white); border-bottom: 1px solid var(--accent); padding-bottom: 0.15rem; }
+        .ha-link:hover { color: var(--accent); text-shadow: none; }
+        .ha-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+        .ha-stats .stat { padding: 0.9rem 0 0 0; border-bottom: 0; border-top: 1px solid var(--rule); justify-content: flex-start; }
+        .ha-stats .stat-num { font-size: clamp(2.8rem, 5vw, 4.6rem); }
+
+        @media (max-width: 960px) {
+            .hm-grid, .hp-grid, .ha-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+            .hm-stage { order: -1; }
+            .hm-left .idx .m { display: none; }
         }
-
-        .tgm-photo.is-feature {
-            grid-column: span 2;
-            grid-row: span 2;
-            aspect-ratio: auto;
+        @media (max-width: 700px) {
+            main > section.content-curtain > .container { padding-top: 2.5rem; padding-bottom: 2.75rem; }
+            .ha-cols { grid-template-columns: minmax(0, 1fr); }
+            .ha-stats .stat-num { font-size: clamp(2.2rem, 11vw, 3rem); }
+            .hm-strip { gap: 0.3rem; }
         }
-
-        .tgm-photo img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.5s ease;
-        }
-
-        .tgm-photo span {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            padding: 2.2rem 0.75rem 0.6rem 0.75rem;
-            font-family: var(--font-headline);
-            font-size: 0.95rem;
-            letter-spacing: 0.06em;
-            line-height: 1;
-            text-transform: uppercase;
-            background: linear-gradient(180deg, transparent 0%, rgba(7, 7, 9, 0.82) 100%);
-        }
-
-        .tgm-photo.is-feature span {
-            font-size: clamp(1.3rem, 2vw, 1.8rem);
-            padding: 4rem 1.1rem 0.95rem 1.1rem;
-        }
-
-        .tgm-photo::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            border: 2px solid transparent;
-            transition: border-color 0.2s ease;
-            pointer-events: none;
-        }
-
-        .tgm-photo:hover,
-        .tgm-photo:focus-visible { color: var(--pure-white); text-shadow: none; outline: none; }
-        .tgm-photo:hover img { transform: scale(1.04); }
-        .tgm-photo:hover::after { border-color: var(--jersey-orange); }
-        .tgm-photo:focus-visible::after { border-color: var(--pure-white); }
-
-        .tgm-photos-cta {
-            display: flex;
-            justify-content: center;
-            margin-top: 2.5rem;
-        }
-
-        /* Tablet: feature + 4 photos */
-        @media (max-width: 1000px) {
-            .tgm-photos-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-            .tgm-photo:nth-child(n+6) { display: none; }
-        }
-
-        /* Phone: feature + 4 photos, two across */
-        @media (max-width: 600px) {
-            .tgm-photos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-            .tgm-photo.is-feature { grid-row: auto; aspect-ratio: 2 / 3; }
-            .tgm-photo span { font-size: 0.85rem; padding: 1.8rem 0.6rem 0.5rem 0.6rem; }
-            .tgm-photo.is-feature span { font-size: 1.4rem; }
-        }
-
         @media (prefers-reduced-motion: reduce) {
-            .tgm-photo img { transition: none; }
-            .tgm-photo:hover img { transform: none; }
+            .is-auto [aria-selected="true"] .bar::after { animation: none; }
+        }
+        /* Media: slides crossfade, and the image drifts in slowly while it shows */
+        .panels.hm-stage > [role="tabpanel"],
+        .panels.hm-stage > [role="tabpanel"]:not([hidden]) { animation: none; transition: opacity 0.9s ease, visibility 0s linear 0s; }
+        .panels.hm-stage > [role="tabpanel"][hidden] { display: flex !important; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.9s ease, visibility 0s linear 0.9s; }
+        .hm-visual > img, .hm-strip, .hm-art { transform: scale(1.06); transition: transform 7s cubic-bezier(0.2, 0.6, 0.2, 1); }
+        .hm-visual > img.hm-blur { transform: scale(1.25); }
+        .hm-slide:not([hidden]) .hm-visual > img.hm-full,
+        .hm-slide:not([hidden]) .hm-strip,
+        .hm-slide:not([hidden]) .hm-art { transform: scale(1); }
+        .hm-full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hm-music .hm-blur { filter: blur(40px) saturate(1.3) brightness(0.55); }
+        .hm-art--two { gap: 3%; }
+        .hm-art--two img { height: 80%; border-radius: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            .panels.hm-stage > [role="tabpanel"], .panels.hm-stage > [role="tabpanel"][hidden] { transition: none; }
+            .hm-visual > img, .hm-strip, .hm-art { transform: none !important; transition: none; }
+        }
+        /* Hero line: Art · Production · Entertainment · Sound, kept on one line on phones */
+        @media (max-width: 600px) {
+            #hero .hero-tagline-badge { gap: 7px; padding: 7px 16px; font-family: var(--font-ui); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.1em; max-width: calc(100vw - 2rem); }
+            #hero .hero-tagline-badge .tagline-dot { font-size: 0.8rem; }
+        }
+        @media (max-width: 370px) {
+            #hero .hero-tagline-badge { gap: 5px; padding: 6px 12px; font-size: 0.76rem; letter-spacing: 0.07em; }
         }
     </style>
 </head>
@@ -159,17 +172,18 @@
     </video>
 
     <main>
-        <!-- ========================================= -->
-        <!-- 1. HERO SECTION                           -->
-        <!-- ========================================= -->
         <section id="hero">
             <div class="hero-content">
                 <img src="images/welcome.png" alt="Welcome to the Jungle" class="hero-logo-glowing">
                 
                 <div class="hero-tagline-badge">
-                    <span>ESPORTS</span>
+                    <span>ART</span>
                     <span class="tagline-dot">•</span>
-                    <span>LIVE PRODUCTION</span>
+                    <span>PRODUCTION</span>
+                    <span class="tagline-dot">•</span>
+                    <span>ENTERTAINMENT</span>
+                    <span class="tagline-dot">•</span>
+                    <span>SOUND</span>
                 </div>
 
                 <div class="hero-cta-group">
@@ -184,19 +198,84 @@
         </section>
 
         <!-- ========================================= -->
-        <!-- 2. MERCH SHOWCASE                         -->
+        <!-- 2. MEDIA: rotates through each project      -->
         <!-- ========================================= -->
+        <section id="media" class="content-curtain" aria-labelledby="hm-media-title">
+            <div class="container">
+                <div class="sheet-bar sheet-bar--top home-bar"><span><b>01</b><span class="on">Our work</span></span><span>Photos &middot; Music &middot; Video</span></div>
+                <div class="hm-grid">
+                    <div class="hm-left">
+                        <div>
+                            <h2 id="hm-media-title" class="home-mega">Our work</h2>
+                            <p class="home-intro">Photo sets from our events, partner videos and our music.</p>
+                        </div>
+                        <div class="idx" role="tablist" aria-label="Our work" data-tabs data-autoplay>
+                            <button type="button" role="tab" id="tab-hm-tgm26" aria-controls="hm-tgm26" aria-selected="true"><span class="n">01</span><span class="t">The Grand Major 2026</span><span class="m">Photos</span><span class="bar" aria-hidden="true"></span></button>
+                            <button type="button" role="tab" id="tab-hm-squad" aria-controls="hm-squad" aria-selected="false" tabindex="-1"><span class="n">02</span><span class="t">On Their Terms</span><span class="m">Partner video</span><span class="bar" aria-hidden="true"></span></button>
+                            <button type="button" role="tab" id="tab-hm-music" aria-controls="hm-music" aria-selected="false" tabindex="-1"><span class="n">03</span><span class="t">Music</span><span class="m">2 EPs</span><span class="bar" aria-hidden="true"></span></button>
+                        </div>
+                        <a class="sheet-link" href="/media/">All our work</a>
+                    </div>
+                    <div class="panels hm-stage">
+                        <article id="hm-tgm26" class="hm-slide" role="tabpanel" aria-labelledby="tab-hm-tgm26">
+                            <div class="hm-visual hm-strip"><img src="/images/tgm26/web/tonyquartz2-960.webp" alt="" decoding="async" loading="lazy" style="object-position: 50% 18%;"><img src="/images/tgm26/web/july4-960.webp" alt="" decoding="async" loading="lazy" style="object-position: 50% 18%;"><img src="/images/tgm26/web/hotcrossbuns2-960.webp" alt="" decoding="async" loading="lazy" style="object-position: 50% 18%;"><img src="/images/tgm26/web/sonsoyo3-960.webp" alt="" decoding="async" loading="lazy" style="object-position: 50% 18%;"></div>
+                            <div class="work-cap">
+                                <div><span class="role">Photo set &middot; 57 photos</span><h3>The Grand Major 2026</h3><p>Player portraits, stage moments and the crowd from TGM26.</p></div>
+                                <div class="contact-actions"><a class="sheet-link is-solid" href="/media/tgm26"><i class="fa-solid fa-camera" aria-hidden="true"></i> View photos</a></div>
+                            </div>
+                        </article>
+                        <article id="hm-squad" class="hm-slide" role="tabpanel" aria-labelledby="tab-hm-squad" hidden>
+                            <div class="hm-visual"><img class="hm-full" src="/images/video/web/a-squad-of-their-own-16x9-1920.webp" srcset="/images/video/web/a-squad-of-their-own-16x9-960.webp 960w, /images/video/web/a-squad-of-their-own-16x9-1920.webp 1920w" sizes="(max-width: 960px) 100vw, 60vw" alt="On Their Terms, a partner video with Project Chimps" loading="lazy" decoding="async"></div>
+                            <div class="work-cap">
+                                <div><span class="role">Partner video &middot; Project Chimps</span><h3>On Their Terms</h3><p>Life at Project Chimps, our partner video.</p></div>
+                                <div class="contact-actions"><a class="sheet-link is-solid" href="https://www.youtube.com/watch?v=NYiNgbDLuK4" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> Watch on YouTube</a></div>
+                            </div>
+                        </article>
+                        <article id="hm-music" class="hm-slide" role="tabpanel" aria-labelledby="tab-hm-music" hidden>
+                            <div class="hm-visual hm-music"><img class="hm-blur" src="/images/music/web/become-ape-600.webp" alt="" loading="lazy" decoding="async"><div class="hm-art hm-art--two"><img src="/images/music/web/abandon-human-1200.webp" alt="Abandon Human cover art" loading="lazy" decoding="async"><img src="/images/music/web/become-ape-1200.webp" alt="Become Ape cover art" loading="lazy" decoding="async"></div></div>
+                            <div class="work-cap">
+                                <div><span class="role">Music &middot; 2 EPs &middot; 2026</span><h3>Abandon Human &amp; Become Ape</h3><p>Our two studio releases, out now on Spotify.</p></div>
+                                <div class="contact-actions"><a class="sheet-link is-solid" href="https://open.spotify.com/artist/5hr7XMfbqDjrP4vnuHylmy" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-spotify" aria-hidden="true"></i> Listen on Spotify</a></div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- PARTNERS BANNER                           -->
+        <!-- Logos: put each file in /images/partners/ and replace the text inside a .logo-slot with e.g.
+             <img src="/images/partners/logo-name.png" alt="Partner name">
+             Logos show in white; SVG or a transparent PNG works best. -->
+        <!-- ========================================= -->
+        <section id="partners" class="partners-banner" aria-label="Partners">
+            <div class="pb-inner">
+                <div class="pb-group">
+                    <span class="pb-lab">Official partner</span>
+                    <span class="logo-slot is-main"><img src="/images/logos/projectchimps.webp" alt="Project Chimps" loading="lazy" decoding="async"></span>
+                </div>
+                <span class="pb-div" aria-hidden="true"></span>
+                <div class="pb-group">
+                    <span class="pb-lab">Worked with</span>
+                    <span class="logo-slot logo-slot--wide"><img src="/images/partners/embark-studios.png" alt="Embark Studios" loading="lazy" decoding="async"></span>
+                    <span class="logo-slot"><img src="/images/partners/kansas-city-pioneers.png" alt="Kansas City Pioneers" loading="lazy" decoding="async"></span>
+                    <span class="logo-slot">The Moon Theory</span>
+                </div>
+            </div>
+        </section>
+
         <section id="merch-showcase" class="content-curtain">
             <div class="container">
-                <div class="compact-header">
-                    <span class="eyebrow">OFFICIAL GEAR & IN-GAME DROPS</span>
-                    <p>Official competition teamwear, streetwear, and in-game cosmetics.</p>
-                    
-                    <!-- Store Button Moved Up Here -->
-                    <div class="armory-header-cta">
-                        <a href="https://apesquadshop.org/" class="btn btn-secondary armory-top-btn">
-                            <i class="fa-solid fa-bag-shopping"></i> Visit Store Hub <i class="fa-solid fa-arrow-right"></i>
-                        </a>
+                <div class="sheet-bar sheet-bar--top home-bar"><span><b>02</b><span class="on">Store</span></span><span>Teamwear &middot; streetwear &middot; in-game</span></div>
+                <div class="sec-head">
+                    <div>
+                        <span class="sec-label">Store</span>
+                        <h2>Gear &amp; drops</h2>
+                    </div>
+                    <div class="sec-head-side">
+                        <p class="sec-note">Official competition teamwear, streetwear and in-game cosmetics.</p>
+                        <a href="https://apesquadshop.org/" class="btn btn-secondary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Visit Store Hub</a>
                     </div>
                 </div>
 
@@ -276,119 +355,37 @@
         </section>
 
         <!-- ========================================= -->
-        <!-- 3. TGM26 PHOTOS                           -->
-        <!-- Each photo opens in the TGM26 gallery.    -->
+        <!-- 5. ABOUT                                  -->
         <!-- ========================================= -->
-        <section id="tgm-photos" class="content-curtain">
+        <section id="production" class="content-curtain" aria-labelledby="hm-about-title">
             <div class="container">
-                <div class="compact-header">
-                    <span class="eyebrow">THE GRAND MAJOR 2026</span>
-                    <p>Player portraits and stage moments from TGM26.</p>
-                </div>
-
-                <div class="tgm-photos-grid">
-                    <a class="tgm-photo is-feature" href="/gallery/tgm26#hotcrossbuns2">
-                        <img src="/images/tgm26/web/hotcrossbuns2-480.webp" srcset="/images/tgm26/web/hotcrossbuns2-480.webp 480w, /images/tgm26/web/hotcrossbuns2-960.webp 960w" sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 34vw" width="2832" height="4240" alt="HotCrossBuns at The Grand Major 2026" loading="lazy" decoding="async">
-                        <span>HotCrossBuns</span>
-                    </a>
-                    <a class="tgm-photo" href="/gallery/tgm26#stn2">
-                        <img src="/images/tgm26/web/stn2-480.webp" srcset="/images/tgm26/web/stn2-480.webp 480w, /images/tgm26/web/stn2-960.webp 960w" sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 17vw" width="2832" height="4240" alt="STN at The Grand Major 2026" loading="lazy" decoding="async">
-                        <span>STN</span>
-                    </a>
-                    <a class="tgm-photo" href="/gallery/tgm26#embarkcaroline3">
-                        <img src="/images/tgm26/web/embarkcaroline3-480.webp" srcset="/images/tgm26/web/embarkcaroline3-480.webp 480w, /images/tgm26/web/embarkcaroline3-960.webp 960w" sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 17vw" width="2832" height="4240" alt="Caroline (Embark) at The Grand Major 2026" loading="lazy" decoding="async">
-                        <span>Caroline (Embark)</span>
-                    </a>
-                    <a class="tgm-photo" href="/gallery/tgm26#tonyquartz2">
-                        <img src="/images/tgm26/web/tonyquartz2-480.webp" srcset="/images/tgm26/web/tonyquartz2-480.webp 480w, /images/tgm26/web/tonyquartz2-960.webp 960w" sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 17vw" width="2832" height="4240" alt="TonyQuartz at The Grand Major 2026" loading="lazy" decoding="async">
-                        <span>TonyQuartz</span>
-                    </a>
-                    <a class="tgm-photo" href="/gallery/tgm26#lamp">
-                        <img src="/images/tgm26/web/lamp-480.webp" srcset="/images/tgm26/web/lamp-480.webp 480w, /images/tgm26/web/lamp-960.webp 960w" sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 17vw" width="2832" height="4240" alt="Lamp at The Grand Major 2026" loading="lazy" decoding="async">
-                        <span>Lamp</span>
-                    </a>
-                    <a class="tgm-photo" href="/gallery/tgm26#etelco">
-                        <img src="/images/tgm26/web/etelco-480.webp" srcset="/images/tgm26/web/etelco-480.webp 480w, /images/tgm26/web/etelco-960.webp 960w" sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 17vw" width="2832" height="4240" alt="Etelco at The Grand Major 2026" loading="lazy" decoding="async">
-                        <span>Etelco</span>
-                    </a>
-                    <a class="tgm-photo" href="/gallery/tgm26#aquaz2">
-                        <img src="/images/tgm26/web/aquaz2-480.webp" srcset="/images/tgm26/web/aquaz2-480.webp 480w, /images/tgm26/web/aquaz2-960.webp 960w" sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 17vw" width="2832" height="4240" alt="Aquaz at The Grand Major 2026" loading="lazy" decoding="async">
-                        <span>Aquaz</span>
-                    </a>
-                    <a class="tgm-photo" href="/gallery/tgm26#notbubba">
-                        <img src="/images/tgm26/web/notbubba-480.webp" srcset="/images/tgm26/web/notbubba-480.webp 480w, /images/tgm26/web/notbubba-960.webp 960w" sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 17vw" width="2832" height="4240" alt="NotBubba at The Grand Major 2026" loading="lazy" decoding="async">
-                        <span>NotBubba</span>
-                    </a>
-                    <a class="tgm-photo" href="/gallery/tgm26#swako">
-                        <img src="/images/tgm26/web/swako-480.webp" srcset="/images/tgm26/web/swako-480.webp 480w, /images/tgm26/web/swako-960.webp 960w" sizes="(max-width: 600px) 50vw, (max-width: 1000px) 25vw, 17vw" width="2832" height="4240" alt="Swako at The Grand Major 2026" loading="lazy" decoding="async">
-                        <span>Swako</span>
-                    </a>
-                </div>
-
-                <div class="tgm-photos-cta">
-                    <a href="/gallery/tgm26" class="btn btn-secondary">
-                        View all 57 photos <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================= -->
-        <!-- 4. PRODUCTION & ESPORTS (SOLID OVERLAY)   -->
-        <!-- ========================================= -->
-        <section id="production" class="content-curtain section-alt">
-            <div class="container">
-                <div class="compact-header">
-                    <span class="eyebrow">BROADCAST & ESPORTS</span>
-                    <p>We compete at the highest professional tier while engineering broadcast-grade tournaments for leagues and publishers.</p>
-                </div>
-
-                <div class="dual-engine-grid">
-                    <div class="engine-box engine-left">
-                        <div class="engine-badge"><i class="fa-solid fa-satellite-dish"></i> BROADCAST SERVICES</div>
-                        <h3>STUDIO</h3>
-                        <p>Turnkey live broadcast engineering for competitive gaming. In-game observing, dynamic replay systems, custom HUD overlays, talent casting, and full tournament logistics.</p>
-                        <ul class="engine-list">
-                            <li><i class="fa-solid fa-check"></i> Turnkey, Bracket, Admin & Operations</li>
-                            <li><i class="fa-solid fa-check"></i> Custom Live Overlays</li>
-                            <li><i class="fa-solid fa-check"></i> Tier 1 In-Game Observers & Casters</li>
-                        </ul>
-                        <a href="mailto:apesquadorg@gmail.com?subject=Production%20Inquiry" class="btn btn-secondary">
-                            Book Broadcast Team <i class="fa-solid fa-arrow-right"></i>
-                        </a>
+                <div class="sheet-bar sheet-bar--top home-bar"><span><b>03</b><span class="on">About</span></span><span>Est. 2024</span></div>
+                <div class="ha-grid">
+                    <div class="ha-left">
+                        <h2 id="hm-about-title" class="home-mega">Ape<br>Squad</h2>
+                        <p class="home-intro">An esports organization and live broadcast studio for THE FINALS, founded in 2024 by brothers Austin and Justin.</p>
+                        <a class="sheet-link" href="/about">About us</a>
                     </div>
-
-                    <div class="engine-box engine-right">
-                        <div class="engine-badge"><i class="fa-solid fa-trophy"></i> COMPETITIVE ROSTERS</div>
-                        <h3>PRO SQUAD</h3>
-                        <p>Dominating the arena across North America and Europe. Built on relentless competitive discipline, aggressive teamwork, and championship results in The Finals.</p>
-                        <ul class="engine-list">
-                            <li><i class="fa-solid fa-check"></i> Contenders in The Finals Circuit</li>
-                            <li><i class="fa-solid fa-check"></i> Historical APAC & EU Pro Lineups</li>
-                            <li><i class="fa-solid fa-check"></i> Partnered Creator Network</li>
-                        </ul>
-                        <a href="/esports" class="btn btn-secondary">
-                            View Active Rosters <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="compact-stats-row">
-                    <div class="c-stat">
-                        <span class="c-num">150+</span>
-                        <span class="c-lbl">Broadcasts Produced</span>
-                    </div>
-                    <div class="c-stat">
-                        <span class="c-num">100k+</span>
-                        <span class="c-lbl">Watch Hours</span>
-                    </div>
-                    <div class="c-stat">
-                        <span class="c-num">100%</span>
-                        <span class="c-lbl">Turnkey Execution</span>
-                    </div>
-                    <div class="c-stat">
-                        <span class="c-num">2</span>
-                        <span class="c-lbl">Studio Albums</span>
+                    <div class="ha-right">
+                        <div class="ha-cols">
+                            <div class="ha-col">
+                                <span class="role">Broadcast services</span>
+                                <h3>Studio</h3>
+                                <p>Turnkey live broadcasts for competitive gaming: in-game observing, replays, custom overlays, casting talent and tournament logistics.</p>
+                                <a class="ha-link" href="/hire-us">Hire us</a>
+                            </div>
+                            <div class="ha-col">
+                                <span class="role">Competitive rosters</span>
+                                <h3>Pro squad</h3>
+                                <p>Competing across North America and Europe, with rosters at The Grand Major in 2025 and 2026 and a network of signed talent and creators.</p>
+                                <a class="ha-link" href="/esports">View rosters</a>
+                            </div>
+                        </div>
+                        <div class="ha-stats">
+                            <div class="stat"><span class="stat-num">150+</span><span class="stat-lbl">Broadcasts produced</span></div>
+                            <div class="stat"><span class="stat-num">100k+</span><span class="stat-lbl">Watch hours</span></div>
+                            <div class="stat"><span class="stat-num">2</span><span class="stat-lbl">Studio albums</span></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -398,5 +395,6 @@
     <footer class="site-footer"></footer> <!-- Populated by main.js -->
 
     <script src="js/main.js"></script>
+    <script src="/js/sheet.js"></script>
 </body>
 </html>

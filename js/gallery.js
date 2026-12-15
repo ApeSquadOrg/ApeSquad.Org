@@ -1,8 +1,8 @@
-// js/gallery.js - Bento photo grid + lightbox for collection pages (/gallery/...)
+// js/gallery.js - Bento photo grid + lightbox for collection pages (/media/...)
 //
 // A collection page only needs:
 //     <div class="bento" data-gallery="tgm26"></div>
-// The photo list comes from /gallery/tgm26.json and the images from /images/tgm26/.
+// The photo list comes from /data/tgm26.json and the images from /images/tgm26/.
 // In the json, "size" can be "feature" (gets a row to itself, so it shows big) or "" (normal).
 
 (function () {
@@ -304,9 +304,9 @@
         resizeTimer = setTimeout(refitGrid, 120);
     });
 
-    fetch(`/gallery/${collection}.json`)
+    fetch(`/data/${collection}.json`)
         .then((response) => {
-            if (!response.ok) throw new Error(`Could not load /gallery/${collection}.json`);
+            if (!response.ok) throw new Error(`Could not load /data/${collection}.json`);
             return response.json();
         })
         .then((data) => {
@@ -314,7 +314,7 @@
             renderGrid();
             renderEnd();
 
-            // A link like /gallery/tgm26#tonyquartz2 opens straight to that photo
+            // A link like /media/tgm26#tonyquartz2 opens straight to that photo
             const wanted = location.hash.slice(1);
             const index = photos.findIndex((p) => p.slug === wanted);
             if (wanted && index !== -1) open(index, grid.querySelector(`[data-index="${index}"]`));

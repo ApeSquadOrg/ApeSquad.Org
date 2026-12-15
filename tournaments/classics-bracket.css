@@ -9,7 +9,7 @@
     --bk-standout-blue: #03b7fa;
     --bk-light-text: #f4f4f4;
     --bk-darker-bg-color: #050505;
-    --bk-font-tech: 'Orbitron', sans-serif;
+    --bk-font-tech: 'Saira Condensed', sans-serif;
     --bk-dark-purple-bg: #1a0924;
     --bk-connector-color: rgba(255, 255, 255, 0.4);
     --bk-team-bg: #0c0c0c;
@@ -62,7 +62,7 @@
     background: rgba(0, 0, 0, 0.85);
     border: 1px solid rgba(255, 255, 255, 0.15);
     color: #aaa;
-    font-family: 'Ayuthaya', monospace;
+    font-family: var(--font-body);
     font-size: 0.85rem;
     padding: 10px 20px;
     border-radius: 50px;

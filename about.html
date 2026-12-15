@@ -43,427 +43,91 @@
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Ayuthaya&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800;900&family=Saira+Condensed:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="style.css?v=2026121002">
-    <link rel="stylesheet" href="profile-card.css">
+    <link rel="stylesheet" href="/css/style.css?v=2026121106">
 
     <!-- PAGE-SPECIFIC ABOUT & STAFF STYLES -->
-    <style>
-        /* Mission Dual-Engine Grid */
-        .mission-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-        }
 
-        .mission-card {
-            background: var(--surface-card);
-            border: 1px solid var(--surface-border);
-            border-radius: 12px;
-            padding: 3rem 2.5rem;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7);
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-
-        .mission-card.mission-left {
-            border-top: 4px solid var(--jersey-magenta);
-        }
-
-        .mission-card.mission-right {
-            border-top: 4px solid var(--jersey-orange);
-        }
-
-        .mission-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .mission-badge {
-            font-family: var(--font-body);
-            font-size: 0.8rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-            color: var(--jersey-orange);
-            margin-bottom: 0.75rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .mission-card h3 {
-            font-size: clamp(2.2rem, 3.5vw, 2.8rem);
-            color: #ffffff;
-            margin-bottom: 1rem;
-            line-height: 0.95;
-        }
-
-        .mission-card p {
-            font-size: 1.05rem;
-            color: #b8b8c4;
-            line-height: 1.65;
-            margin: 0;
-        }
-
-        /* Founders Grid (2 Wide Side-by-Side Cards) */
-        .founders-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2.25rem;
-        }
-
-        .founder-card {
-            background: var(--surface-card);
-            border: 1.5px solid var(--surface-border);
-            border-radius: 14px;
-            padding: 2.5rem;
-            display: grid;
-            grid-template-columns: 140px 1fr;
-            gap: 2rem;
-            align-items: center;
-            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.8);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .founder-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--pure-white);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95), 0 0 30px rgba(255, 111, 36, 0.25);
-        }
-
-        .founder-image-wrapper {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 3px solid #ffffff;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8), 0 0 20px rgba(217, 39, 127, 0.35);
-        }
-
-        .founder-image-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .founder-role {
-            font-family: var(--font-body);
-            font-size: 0.78rem;
-            font-weight: 900;
-            letter-spacing: 2px;
-            color: var(--jersey-orange);
-            text-transform: uppercase;
-            margin-bottom: 0.25rem;
-            display: block;
-        }
-
-        .founder-bio h3 {
-            font-size: 2.4rem;
-            margin: 0 0 0.5rem 0;
-            color: #ffffff;
-            line-height: 0.95;
-        }
-
-        .founder-bio p {
-            font-size: 0.95rem;
-            color: #b0b0be;
-            line-height: 1.55;
-            margin-bottom: 1.25rem;
-        }
-
-        /* Circular Social Icons */
-        .social-links-circle {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-        }
-
-        .social-links-circle a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: #181822;
-            border: 1px solid var(--surface-border);
-            color: #d8d8e5;
-            font-size: 1rem;
-            transition: all 0.2s ease;
-            text-decoration: none;
-        }
-
-        .social-links-circle a:hover {
-            background: var(--jersey-gradient-h);
-            border-color: transparent;
-            color: #ffffff;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 14px rgba(255, 111, 36, 0.5);
-        }
-
-        /* Compact Staff & Talent Grid */
-        .staff-grid-compact {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 1.75rem;
-        }
-
-        .staff-card {
-            background: var(--surface-card);
-            border: 1px solid var(--surface-border);
-            border-radius: 12px;
-            padding: 2rem 1.25rem 1.5rem 1.25rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-
-        .staff-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--pure-white);
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85), 0 0 20px rgba(217, 39, 127, 0.25);
-        }
-
-        .staff-avatar {
-            width: 90px;
-            height: 90px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2.5px solid #ffffff;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
-            margin-bottom: 1.15rem;
-            display: block;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-
-        .staff-card:hover .staff-avatar {
-            transform: scale(1.05);
-            border-color: var(--jersey-orange);
-        }
-
-        .staff-name {
-            font-size: 1.75rem;
-            margin: 0 0 0.35rem 0;
-            color: #ffffff;
-            line-height: 1;
-        }
-
-        .staff-role {
-            font-family: var(--font-body);
-            font-size: 0.78rem;
-            color: var(--jersey-orange);
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            font-weight: 800;
-            margin-bottom: 1.25rem;
-            flex-grow: 1;
-        }
-
-        @media (max-width: 992px) {
-            .mission-grid,
-            .founders-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .founder-card {
-                grid-template-columns: 1fr;
-                text-align: center;
-                justify-items: center;
-            }
-
-            .social-links-circle {
-                justify-content: center;
-            }
-        }
-    </style>
 </head>
 <body>
 
     <header class="navbar"></header> <!-- Populated by main.js -->
 
     <main>
+        <div class="scrolly" data-scrolly style="--steps: 3;">
+        <section class="sheet" aria-labelledby="about-title">
+            <div class="sheet-bar sheet-bar--top"><span><span class="on">About</span></span><span>Est. 2024</span></div>
 
-        <!-- ====================================================== -->
-        <!-- 1. MISSION & STORY (DUAL ENGINE GRID)                  -->
-        <!-- ====================================================== -->
-        <section id="our-mission" class="content-curtain" style="padding-top: 4rem;">
-            <div class="container" style="max-width: 1400px; padding-top: 0;">
-                <div class="compact-header">
-                    <span class="eyebrow">ORGANIZATION PILLARS</span>
-                    <h2 class="glitch" data-text="OUR PURPOSE">OUR PURPOSE</h2>
-                    <p>Elevating digital competition through turnkey broadcast production and world-class roster talent.</p>
-                </div>
-
-                <div class="mission-grid">
-                    <!-- Left: Mission -->
-                    <div class="mission-card mission-left">
-                        <div class="mission-badge">
-                            <i class="fa-solid fa-bullseye"></i> THE OBJECTIVE
-                        </div>
-                        <h3>OUR MISSION</h3>
-                        <p>
-                            To elevate the esports ecosystem through live broadcast innovation, premier tournaments, and elite roster development. As a production-first media powerhouse, we spotlight grassroots talent, host community events, and dominate the arena at the championship level.
-                        </p>
+            <div class="sheet-body about-body">
+                <div class="about-left">
+                    <div>
+                        <h1 id="about-title" class="mega">Built by<br>brothers</h1>
+                        <p class="sheet-intro">Ape Squad was founded in 2024 by brothers Austin and Justin. What began as community cups for THE FINALS grew into a broadcast and media studio, a competitive roster and a network of creators.</p>
                     </div>
-
-                    <!-- Right: Story -->
-                    <div class="mission-card mission-right">
-                        <div class="mission-badge">
-                            <i class="fa-solid fa-clock-rotate-left"></i> THE ORIGIN
-                        </div>
-                        <h3>OUR STORY</h3>
-                        <p>
-                            Ape Squad was born in 2024 from a simple conviction: competitive gaming deserved a better stage. What began as an ambition to run high-energy community cups quickly evolved into a dedicated broadcast and media studio setting the benchmark for how THE FINALS is played, watched, and celebrated.
-                        </p>
+                    <div class="idx" role="tablist" aria-label="About Ape Squad" data-tabs>
+                        <button type="button" role="tab" id="tab-founders" aria-controls="founders" aria-selected="true"><span class="n">01</span><span class="t">The founders</span><span class="m">Austin &amp; Justin</span></button>
+                        <button type="button" role="tab" id="tab-story" aria-controls="our-story" aria-selected="false" tabindex="-1"><span class="n">02</span><span class="t">Our story</span><span class="m">Since 2024</span></button>
+                        <button type="button" role="tab" id="tab-squad" aria-controls="core-team" aria-selected="false" tabindex="-1"><span class="n">03</span><span class="t">Core squad</span><span class="m">3 people</span></button>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- ====================================================== -->
-        <!-- 2. THE FOUNDERS (AUSTIN & JUSTIN)                      -->
-        <!-- ====================================================== -->
-        <section id="founders" class="content-curtain section-alt">
-            <div class="container" style="max-width: 1400px; padding-top: 0;">
-                <div class="compact-header">
-                    <span class="eyebrow">ORGANIZATION LEADERSHIP</span>
-                    <h2 class="glitch" data-text="THE FOUNDERS">THE FOUNDERS</h2>
-                    <p>Guiding the operational, competitive, and broadcast vision of Ape Squad.</p>
-                </div>
+                <div class="panels">
+                    <div id="founders" class="founders" role="tabpanel" aria-labelledby="tab-founders">
+                        <figure class="plate">
+                            <div class="plate-img"><img src="/images/tgm26/web/sonsoyo3-960.webp" srcset="/images/tgm26/web/sonsoyo3-960.webp 960w, /images/tgm26/web/sonsoyo3-2000.webp 1551w" sizes="(max-width: 960px) 100vw, 30vw" alt="Austin (Sonsoyo) at The Grand Major 2026" decoding="async" style="object-position: 50% 22%;"></div>
+                            <figcaption>
+                                <div><span class="role">Founder &amp; CEO</span><h2>Austin <span>"Sonsoyo"</span></h2></div>
+                                <div class="ilinks"><a href="https://www.twitch.tv/sonsoyo" target="_blank" rel="noopener noreferrer" aria-label="Sonsoyo on Twitch"><i class="fa-brands fa-twitch" aria-hidden="true"></i></a><a href="https://www.instagram.com/sonsoyotv" target="_blank" rel="noopener noreferrer" aria-label="Sonsoyo on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></div>
+                                <p>The foundational pillar of Ape Squad. Austin's dedication to community competition, caster talent and production innovation sparked the organization into existence.</p>
+                            </figcaption>
+                        </figure>
+                        <figure class="plate">
+                            <div class="plate-img"><img src="/images/staff/justin-observer-720.webp" srcset="/images/staff/justin-observer-720.webp 720w, /images/staff/justin-observer-1440.webp 1440w" sizes="(max-width: 960px) 100vw, 30vw" alt="Justin at The Grand Major 2026" decoding="async" style="object-position: 50% 18%;"></div>
+                            <figcaption>
+                                <div><span class="role">Founder &amp; Director</span><h2>Justin</h2></div>
+                                <div class="ilinks"><a href="https://www.instagram.com/ifelldown" target="_blank" rel="noopener noreferrer" aria-label="Justin on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a></div>
+                                <p>Providing the strategic vision and infrastructure behind our growth. Justin keeps Ape Squad positioned for success in both broadcast engineering and competitive play.</p>
+                            </figcaption>
+                        </figure>
+                    </div>
 
-                <div class="founders-grid">
-                    <!-- Founder 1: Austin (Sonsoyo) -->
-                    <div class="founder-card">
-                        <div class="founder-image-wrapper">
-                            <img src="/images/staff/sonsoyo.webp" alt="Austin (Sonsoyo)" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/200x200/121217/ff6f24?text=Sonsoyo'">
-                        </div>
-                        <div class="founder-bio">
-                            <span class="founder-role">Founder & CEO</span>
-                            <h3>AUSTIN (SONSOYO)</h3>
-                            <p>
-                                The foundational pillar of Ape Squad. Austin's relentless dedication to community competition, caster talent, and production innovation sparked the organization into existence.
-                            </p>
-                            <div class="social-links-circle">
-                                <a href="https://www.twitch.tv/sonsoyo" target="_blank" rel="noopener noreferrer" title="Twitch"><i class="fa-brands fa-twitch"></i></a>
-                                <a href="https://www.instagram.com/sonsoyotv" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <div id="our-story" class="story" role="tabpanel" aria-labelledby="tab-story" hidden>
+                        <div class="story-cols">
+                            <div>
+                                <h2>Where we started</h2>
+                                <p>Ape Squad was born in 2024 from a simple conviction: competitive gaming deserved a better stage. What began as an ambition to run high-energy community cups quickly evolved into a dedicated broadcast and media studio setting the benchmark for how THE FINALS is played, watched and celebrated.</p>
+                            </div>
+                            <div>
+                                <h2>What we do</h2>
+                                <p>We elevate the esports ecosystem through live broadcast innovation, premier tournaments and elite roster development. As a production-first media studio, we spotlight grassroots talent, host community events and compete at the championship level.</p>
                             </div>
                         </div>
+                        <div class="story-img"><img src="/images/staff/brothers-960.webp" srcset="/images/staff/brothers-960.webp 960w, /images/staff/brothers-1920.webp 1920w" sizes="(max-width: 960px) 100vw, 55vw" alt="Austin and Justin as kids at the family computer" loading="lazy" decoding="async" style="object-position: 50% 60%;"></div>
                     </div>
 
-                    <!-- Founder 2: Justin -->
-                    <div class="founder-card">
-                        <div class="founder-image-wrapper">
-                            <img src="/images/staff/justin.webp" alt="Justin" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/200x200/121217/d9277f?text=Justin'">
-                        </div>
-                        <div class="founder-bio">
-                            <span class="founder-role">Founder & Director</span>
-                            <h3>JUSTIN</h3>
-                            <p>
-                                Providing the strategic vision and infrastructure that fuels our rapid growth. Justin ensures Ape Squad is always positioned for success both in broadcast engineering and competitive play.
-                            </p>
-                            <div class="social-links-circle">
-                                <a href="https://www.instagram.com/ifelldown" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                            </div>
-                        </div>
+                    <div id="core-team" role="tabpanel" aria-labelledby="tab-squad" hidden>
+                        <ul class="people">
+                            <li><img src="/images/staff/moon.webp" alt="Moon" loading="lazy" decoding="async"><div><h3>Moon</h3><span class="role">Community manager and artist</span></div><div class="ilinks"><a href="https://x.com/MoonDeLunie" target="_blank" rel="noopener noreferrer" aria-label="Moon on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a><a href="https://vgen.co/musicnotewirt" target="_blank" rel="noopener noreferrer" aria-label="Moon on VGen"><i class="fa-solid fa-palette" aria-hidden="true"></i></a></div></li>
+                            <li><img src="/images/staff/whysatanwhy.webp" alt="WhySatanWhy" loading="lazy" decoding="async"><div><h3>WhySatanWhy</h3><span class="role">Music production and musician</span></div><div class="ilinks"><a href="https://www.twitch.tv/whysatanwhy" target="_blank" rel="noopener noreferrer" aria-label="WhySatanWhy on Twitch"><i class="fa-brands fa-twitch" aria-hidden="true"></i></a></div></li>
+                            <li><img src="/images/staff/baltoz.webp" alt="Baltoz" loading="lazy" decoding="async"><div><h3>Baltoz</h3><span class="role">Audio engineer and musician</span></div></li>
+                        </ul>
                     </div>
                 </div>
             </div>
+
+            <div class="sheet-bar sheet-bar--foot"><span>Ape Squad Org LLC</span><span>About</span></div>
         </section>
-
-        <!-- ====================================================== -->
-        <!-- 3. OPERATIONS & PRODUCTION STAFF                       -->
-        <!-- ====================================================== -->
-        <section id="core-team" class="content-curtain">
-            <div class="container" style="max-width: 1400px; padding-top: 0;">
-                <div class="compact-header">
-                    <span class="eyebrow">CREATIVE & OPERATIONS</span>
-                    <h2 class="glitch" data-text="CORE SQUAD">CORE SQUAD</h2>
-                    <p>The operational and broadcast team managing community, artwork, audio, and tournaments.</p>
-                </div>
-
-                <div class="staff-grid-compact">
-                    <!-- Staff 1: Moon -->
-                    <div class="profile-card staff-card" data-tilt>
-                        <img src="/images/staff/moon.webp" alt="Moon" class="staff-avatar" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/200x200/121217/ff6f24?text=Moon'">
-                        <div class="profile-card__info">
-                            <h3 class="profile-card__name staff-name">MOON</h3>
-                            <p class="profile-card__title staff-role">Community Manager & Artist</p>
-                        </div>
-                        <div class="social-links-circle">
-                            <a href="https://x.com/MoonDeLunie" target="_blank" rel="noopener noreferrer" title="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
-                            <a href="https://vgen.co/musicnotewirt" target="_blank" rel="noopener noreferrer" title="VGen/ArtStation"><i class="fa-brands fa-artstation"></i></a>
-                        </div>
-                    </div>
-
-                    <!-- Staff 2: Rippie -->
-                    <div class="profile-card staff-card" data-tilt>
-                        <img src="/images/staff/rippie.webp" alt="Rippie" class="staff-avatar" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/200x200/121217/d9277f?text=Rippie'">
-                        <div class="profile-card__info">
-                            <h3 class="profile-card__name staff-name">RIPPIE</h3>
-                            <p class="profile-card__title staff-role">Admin Team</p>
-                        </div>
-                        <div class="social-links-circle">
-                            <a href="https://www.twitch.tv/rippie01" target="_blank" rel="noopener noreferrer" title="Twitch"><i class="fa-brands fa-twitch"></i></a>
-                        </div>
-                    </div>
-                
-                    <!-- Staff 3: URCH -->
-                    <div class="profile-card staff-card" data-tilt>
-                        <img src="/images/staff/urch.webp" alt="Urch" class="staff-avatar" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/200x200/121217/61219e?text=Urch'">
-                        <div class="profile-card__info">
-                            <h3 class="profile-card__name staff-name">URCH</h3>
-                            <p class="profile-card__title staff-role">HR Specialist</p>
-                        </div>
-                        <div class="social-links-circle">
-                            <!-- Populated when available -->
-                        </div>
-                    </div>
-
-                    <!-- Staff 4: WHYSATANWHY -->
-                    <div class="profile-card staff-card" data-tilt>
-                        <img src="/images/staff/whysatanwhy.webp" alt="WHYSATANWHY" class="staff-avatar" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/200x200/121217/ff6f24?text=WSW'">
-                        <div class="profile-card__info">
-                            <h3 class="profile-card__name staff-name">WHYSATANWHY</h3>
-                            <p class="profile-card__title staff-role">Music Production & Musician</p>
-                        </div>
-                        <div class="social-links-circle">
-                            <a href="https://www.twitch.tv/whysatanwhy" target="_blank" rel="noopener noreferrer" title="Twitch"><i class="fa-brands fa-twitch"></i></a>
-                        </div>
-                    </div>
-
-                    <!-- Staff 5: BALTOZ -->
-                    <div class="profile-card staff-card" data-tilt>
-                        <img src="/images/staff/baltoz.webp" alt="Baltoz" class="staff-avatar" loading="lazy" decoding="async" onerror="this.src='https://placehold.co/200x200/121217/d9277f?text=Baltoz'">
-                        <div class="profile-card__info">
-                            <h3 class="profile-card__name staff-name">BALTOZ</h3>
-                            <p class="profile-card__title staff-role">Audio Engineer & Musician</p>
-                        </div>
-                        <div class="social-links-circle">
-                            <!-- Populated when available -->
-                        </div>
-                    </div>
-
-
-
-                </div>
-            </div>
-        </section>
-
+        <div class="scrolly-steps" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
     </main>
 
     <footer class="site-footer"></footer> <!-- Populated by main.js -->
 
     <!-- Scripts -->
-    <script src="js/profile-card.js"></script>
     <script src="js/main.js"></script>
-    <script src="js/features.js"></script>
+    <script src="js/sheet.js"></script>
 </body>
 </html>

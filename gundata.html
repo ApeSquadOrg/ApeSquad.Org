@@ -46,9 +46,9 @@
     <!-- Google Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Ayuthaya&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800;900&family=Saira+Condensed:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=2026121002">
+    <link rel="stylesheet" href="/css/style.css?v=2026121106">
 
     <!-- Visualizer Tactical Styles -->
     <style>
@@ -120,7 +120,7 @@
           gap: 6px;
           margin-bottom: 0.75rem;
           color: var(--jersey-orange);
-          font-family: var(--font-body);
+          font-family: var(--font-ui);
           font-size: 0.75rem;
           font-weight: 900;
           letter-spacing: 2px;
@@ -807,7 +807,7 @@
 
    <script>
     document.addEventListener('DOMContentLoaded', () => {
-        const CSV_FILE = `gundata.csv?v=${Date.now()}`;
+        const CSV_FILE = `/data/gundata.csv?v=${Date.now()}`;
         
         // UPDATED HEALTH VALUES: Light 175 | Medium 250 | Heavy 325
         const HEALTH_VALUES = { Light: 175, Medium: 250, Heavy: 325 };
@@ -880,7 +880,7 @@
                     updateGraph();
                 },
                 error: () => {
-                    elements.loading.innerHTML = `<span style="color:var(--jersey-magenta)">ERROR LOADING <code>gundata.csv</code></span><br><span style="font-size:1rem; color:#aaa; font-family:var(--font-body);">Verify that gundata.csv is in the root directory.</span>`;
+                    elements.loading.innerHTML = `<span style="color:var(--jersey-magenta)">ERROR LOADING <code>gundata.csv</code></span><br><span style="font-size:1rem; color:#aaa; font-family:var(--font-body);">Verify that gundata.csv is in the data folder.</span>`;
                 }
             });
         }
@@ -1509,6 +1509,5 @@
     </script>
     
     <script src="js/main.js"></script>
-    <script src="js/features.js"></script>
 </body>
 </html>
