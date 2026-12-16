@@ -21,7 +21,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://apesquad.org/apply">
     <meta property="og:title" content="APES Club Application">
-    <meta property="og:description" content="Invite only. Sign in with Google, answer 20 questions, and we'll follow up in a Discord ticket.">
+    <meta property="og:description" content="Invite only. Sign in with Google, answer 21 questions, and we'll follow up in a Discord ticket.">
     <meta property="og:image" content="https://apesquad.org/images/backgrounds/club.jpg">
     <meta property="og:image:width" content="2560">
     <meta property="og:image:height" content="1440">
@@ -29,7 +29,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@apesquadorg">
     <meta name="twitter:title" content="APES Club Application">
-    <meta name="twitter:description" content="Invite only. Sign in with Google, answer 20 questions, and we'll follow up in a Discord ticket.">
+    <meta name="twitter:description" content="Invite only. Sign in with Google, answer 21 questions, and we'll follow up in a Discord ticket.">
     <meta name="twitter:image" content="https://apesquad.org/images/backgrounds/club.jpg">
     <meta name="theme-color" content="#080808">
 
@@ -131,7 +131,7 @@
             border: 1px solid rgba(255, 111, 36, 0.45); border-radius: 3px;
             font-family: var(--font-ui); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--accent);
         }
-        .q-label .opt { display: inline-block; margin-left: 0.5rem; padding: 0.05rem 0.45rem; border-radius: 3px; background: rgba(255, 255, 255, 0.07); font-family: var(--font-ui); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); vertical-align: 0.12em; }
+        .q-label .opt { grid-column: 2; justify-self: start; display: inline-block; margin: 0.3rem 0 0; padding: 0.05rem 0.45rem; border-radius: 3px; background: rgba(255, 255, 255, 0.07); font-family: var(--font-ui); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); vertical-align: 0.12em; }
         .q-help { margin: -0.45rem 0 0.85rem 3.15rem; font-size: 0.9rem; line-height: 1.5; color: var(--dim); max-width: 44rem; }
         .q-field { margin-left: 3.15rem; }
         .q-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.75rem; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
@@ -175,6 +175,12 @@
         .rate-group + .rate-group { margin-top: 1rem; }
         .rate-group h4 { font-family: var(--font-body); font-weight: 500; font-size: 0.92rem; letter-spacing: 0; text-transform: none; color: #c4c4ce; margin: 0 0 0.5rem; line-height: 1.3; text-align: left; }
 
+        .social-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+        .social-inp { position: relative; display: block; }
+        .social-inp i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); font-size: 1.05rem; color: var(--dim); pointer-events: none; transition: color 0.15s; }
+        .social-inp .inp { padding-left: 2.75rem; }
+        .social-inp:focus-within i { color: var(--accent); }
+        .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
         .reveal { margin-top: 0.75rem; }
         .reveal[hidden] { display: none; }
 
@@ -223,7 +229,7 @@
         }
         @media (max-width: 640px) {
             .criteria { grid-template-columns: minmax(0, 1fr); }
-            .q-row { grid-template-columns: minmax(0, 1fr); }
+            .q-row, .social-grid { grid-template-columns: minmax(0, 1fr); }
             .q-help, .q-field, .q-err { margin-left: 0; }
             .q-label { grid-template-columns: auto minmax(0, 1fr); gap: 0 0.7rem; font-size: 1.02rem; }
             .q-label .qn { padding: 0 0.4rem; }
@@ -247,7 +253,7 @@
             <h1 id="doc-title" class="mega">Club<span>application</span></h1>
             <p class="doc-lead">Club membership is reserved for esteemed members of the Ape Squad community who were invited for their own unique merits. Admittance means representing Ape Squad at the highest level, and all members are expected to uphold our values, brand image and reputation both inside and outside the community.</p>
             <ul class="app-meta">
-                <li><b>Questions</b><span>20, about 10 minutes</span></li>
+                <li><b>Questions</b><span>21, about 15 minutes</span></li>
                 <li><b>Sign-in</b><span>Google account</span></li>
                 <li><b>Replies</b><span>Discord tickets only</span></li>
             </ul>
@@ -306,7 +312,7 @@
                         <div class="signin" id="signin-card">
                             <div class="signin-copy">
                                 <h3>Verify with Google</h3>
-                                <p>This confirms you're a real person and keeps it to one application per account. We never see your password and don't post anything.</p>
+                                <p>This confirms you're a real person and limits each account to one application every 60 days. We never see your password and don't post anything.</p>
                             </div>
                             <div class="signin-btn" id="gsi-btn"></div>
                             <div class="who" id="who">
@@ -352,14 +358,24 @@
                             </div>
                             <p class="q-err">Pick your region.</p>
                         </fieldset>
+                        <fieldset class="q">
+                            <legend class="q-label"><span class="qn">04</span>Your social media accounts<span class="opt">Optional</span></legend>
+                            <p class="q-help">So we can tag you when we share your clips, wins or content. Leave any blank that you don't use.</p>
+                            <div class="q-field social-grid">
+                                <label class="social-inp"><i class="fa-brands fa-youtube" aria-hidden="true"></i><span class="sr">YouTube</span><input class="inp" name="youtube" type="text" maxlength="100" autocomplete="off" placeholder="YouTube @handle"></label>
+                                <label class="social-inp"><i class="fa-brands fa-twitch" aria-hidden="true"></i><span class="sr">Twitch</span><input class="inp" name="twitch" type="text" maxlength="100" autocomplete="off" placeholder="Twitch username"></label>
+                                <label class="social-inp"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span class="sr">Instagram</span><input class="inp" name="instagram" type="text" maxlength="100" autocomplete="off" placeholder="Instagram @handle"></label>
+                                <label class="social-inp"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i><span class="sr">X (Twitter)</span><input class="inp" name="x" type="text" maxlength="100" autocomplete="off" placeholder="X @handle"></label>
+                            </div>
+                        </fieldset>
                         <div class="q" data-req>
-                            <label class="q-label" for="f-vouches"><span class="qn">04</span>Who are your vouches for joining APE SQUAD?</label>
+                            <label class="q-label" for="f-vouches"><span class="qn">05</span>Who are your vouches for joining APE SQUAD?</label>
                             <p class="q-help">Discord usernames of staff or club members. Write "None" if you don't have any.</p>
                             <div class="q-field"><input class="inp" id="f-vouches" name="vouches" type="text" maxlength="300" placeholder="e.g. member1, member2"></div>
                             <p class="q-err">Add your vouches, or write "None".</p>
                         </div>
                         <div class="q" data-req>
-                            <label class="q-label" for="f-why"><span class="qn">05</span>Why do you want to join APE SQUAD?</label>
+                            <label class="q-label" for="f-why"><span class="qn">06</span>Why do you want to join APE SQUAD?</label>
                             <div class="q-field"><textarea class="inp" id="f-why" name="why" maxlength="1500" data-count></textarea></div>
                             <p class="q-err">Tell us why you want to join.</p>
                         </div>
@@ -370,18 +386,18 @@
                         <div class="app-sec-head"><span class="n">04</span><h2>Your game</h2></div>
                         <div class="q-row">
                             <div class="q" data-req>
-                                <label class="q-label" for="f-season"><span class="qn">06</span>What season did you start playing THE FINALS?</label>
+                                <label class="q-label" for="f-season"><span class="qn">07</span>What season did you start playing THE FINALS?</label>
                                 <div class="q-field"><input class="inp" id="f-season" name="season" type="text" maxlength="40" placeholder="e.g. Season 1, Open Beta"></div>
                                 <p class="q-err">Tell us when you started.</p>
                             </div>
                             <div class="q" data-req>
-                                <label class="q-label" for="f-rs"><span class="qn">07</span>What is your current ranked RS score this season?</label>
+                                <label class="q-label" for="f-rs"><span class="qn">08</span>What is your current ranked RS score this season?</label>
                                 <div class="q-field"><input class="inp" id="f-rs" name="rs" type="text" inputmode="numeric" maxlength="20" placeholder="e.g. 42500 or Unranked"></div>
                                 <p class="q-err">Enter your RS score, or "Unranked".</p>
                             </div>
                         </div>
                         <fieldset class="q" data-req data-kind="radio">
-                            <legend class="q-label"><span class="qn">08</span>How many esports clubs have you been in during the last six months?</legend>
+                            <legend class="q-label"><span class="qn">09</span>How many esports clubs have you been in during the last six months?</legend>
                             <div class="q-field chips">
                                 <label class="chip"><input type="radio" name="clubs" value="0"><span>0</span></label>
                                 <label class="chip"><input type="radio" name="clubs" value="1"><span>1</span></label>
@@ -393,7 +409,7 @@
                             <p class="q-err">Pick a number.</p>
                         </fieldset>
                         <fieldset class="q" data-req data-kind="rate">
-                            <legend class="q-label"><span class="qn">09</span>How active are you? Rate yourself from 1 to 10.</legend>
+                            <legend class="q-label"><span class="qn">10</span>How active are you? Rate yourself from 1 to 10.</legend>
                             <div class="q-field">
                                 <div class="rate-group">
                                     <h4>In the Discord</h4>
@@ -408,7 +424,7 @@
                             <p class="q-err">Rate both.</p>
                         </fieldset>
                         <fieldset class="q" data-req data-kind="radio">
-                            <legend class="q-label"><span class="qn">10</span>Do you play THE FINALS on console or PC?</legend>
+                            <legend class="q-label"><span class="qn">11</span>Do you play THE FINALS on console or PC?</legend>
                             <div class="q-field chips">
                                 <label class="chip"><input type="radio" name="platform" value="PC"><span><i class="fa-solid fa-desktop" aria-hidden="true"></i> PC</span></label>
                                 <label class="chip"><input type="radio" name="platform" value="PlayStation"><span><i class="fa-brands fa-playstation" aria-hidden="true"></i> PlayStation</span></label>
@@ -423,12 +439,12 @@
                     <section class="app-sec" id="community" data-sec="community">
                         <div class="app-sec-head"><span class="n">05</span><h2>Community</h2></div>
                         <div class="q" data-req>
-                            <label class="q-label" for="f-atmo"><span class="qn">11</span>What kind of atmosphere can you bring into APE SQUAD?</label>
+                            <label class="q-label" for="f-atmo"><span class="qn">12</span>What kind of atmosphere can you bring into APE SQUAD?</label>
                             <div class="q-field"><textarea class="inp" id="f-atmo" name="atmosphere" maxlength="1500" data-count></textarea></div>
                             <p class="q-err">Tell us what you'd bring.</p>
                         </div>
                         <fieldset class="q" data-req data-kind="radio">
-                            <legend class="q-label"><span class="qn">12</span>Have you taken part in any Ape Squad hosted events?</legend>
+                            <legend class="q-label"><span class="qn">13</span>Have you taken part in any Ape Squad hosted events?</legend>
                             <div class="q-field">
                                 <div class="chips">
                                     <label class="chip"><input type="radio" name="events" value="Yes" data-reveal="events-which"><span>Yes</span></label>
@@ -439,7 +455,7 @@
                             <p class="q-err">Pick yes or no.</p>
                         </fieldset>
                         <fieldset class="q" data-req data-kind="checks">
-                            <legend class="q-label"><span class="qn">13</span>Have you bought the TGM25 or TGM26 Ape Squad bundle, or Ape Squad merch?</legend>
+                            <legend class="q-label"><span class="qn">14</span>Have you bought the TGM25 or TGM26 Ape Squad bundle, or Ape Squad merch?</legend>
                             <p class="q-help">Pick all that apply.</p>
                             <div class="q-field chips" data-none="None">
                                 <label class="chip"><input type="checkbox" name="purchases" value="TGM25 bundle"><span>TGM25 bundle</span></label>
@@ -450,7 +466,7 @@
                             <p class="q-err">Pick at least one, or "Not yet".</p>
                         </fieldset>
                         <fieldset class="q" data-req data-kind="checks">
-                            <legend class="q-label"><span class="qn">14</span>Do you follow any of our social media?</legend>
+                            <legend class="q-label"><span class="qn">15</span>Do you follow any of our social media?</legend>
                             <p class="q-help">Pick all that apply.</p>
                             <div class="q-field chips" data-none="None">
                                 <label class="chip"><input type="checkbox" name="socials" value="X"><span><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> X</span></label>
@@ -468,17 +484,17 @@
                         <div class="app-sec-head"><span class="n">06</span><h2>Scenarios</h2></div>
                         <p class="app-sec-intro">There are no trick questions. Tell us honestly what you'd do.</p>
                         <div class="q" data-req>
-                            <label class="q-label" for="f-s1"><span class="qn">15</span>Another player in the Discord comes to you about a member's skill level, then says toxic things about them. How do you respond?</label>
+                            <label class="q-label" for="f-s1"><span class="qn">16</span>Another player in the Discord comes to you about a member's skill level, then says toxic things about them. How do you respond?</label>
                             <div class="q-field"><textarea class="inp" id="f-s1" name="scenario_toxic" maxlength="1500" data-count></textarea></div>
                             <p class="q-err">Answer this scenario.</p>
                         </div>
                         <div class="q" data-req>
-                            <label class="q-label" for="f-s2"><span class="qn">16</span>Someone in voice chat says something outright rude to another club member. How do you react?</label>
+                            <label class="q-label" for="f-s2"><span class="qn">17</span>Someone in voice chat says something outright rude to another club member. How do you react?</label>
                             <div class="q-field"><textarea class="inp" id="f-s2" name="scenario_voice" maxlength="1500" data-count></textarea></div>
                             <p class="q-err">Answer this scenario.</p>
                         </div>
                         <div class="q" data-req>
-                            <label class="q-label" for="f-s3"><span class="qn">17</span>Someone in your game starts bashing APE SQUAD or says something rude about the organization. How do you approach it?</label>
+                            <label class="q-label" for="f-s3"><span class="qn">18</span>Someone in your game starts bashing APE SQUAD or says something rude about the organization. How do you approach it?</label>
                             <div class="q-field"><textarea class="inp" id="f-s3" name="scenario_bash" maxlength="1500" data-count></textarea></div>
                             <p class="q-err">Answer this scenario.</p>
                         </div>
@@ -488,15 +504,15 @@
                     <section class="app-sec" id="final" data-sec="final">
                         <div class="app-sec-head"><span class="n">07</span><h2>Final words</h2></div>
                         <div class="q">
-                            <label class="q-label" for="f-improve"><span class="qn">18</span>Anything you'd like added or improved to make Ape Squad better?<span class="opt">Optional</span></label>
+                            <label class="q-label" for="f-improve"><span class="qn">19</span>Anything you'd like added or improved to make Ape Squad better?<span class="opt">Optional</span></label>
                             <div class="q-field"><textarea class="inp" id="f-improve" name="improve" maxlength="1500" data-count></textarea></div>
                         </div>
                         <div class="q">
-                            <label class="q-label" for="f-closing"><span class="qn">19</span>Closing remarks<span class="opt">Optional</span></label>
+                            <label class="q-label" for="f-closing"><span class="qn">20</span>Closing remarks<span class="opt">Optional</span></label>
                             <div class="q-field"><textarea class="inp" id="f-closing" name="closing" maxlength="1500" data-count></textarea></div>
                         </div>
                         <div class="q" data-kind="age">
-                            <label class="q-label" for="f-age"><span class="qn">20</span>What is your age?<span class="opt">Optional</span></label>
+                            <label class="q-label" for="f-age"><span class="qn">21</span>What is your age?<span class="opt">Optional</span></label>
                             <div class="q-field"><input class="inp" id="f-age" name="age" type="number" min="13" max="99" inputmode="numeric" style="max-width:10rem"></div>
                             <p class="q-err">Enter an age between 13 and 99, or leave it blank.</p>
                         </div>
@@ -506,7 +522,7 @@
 
                         <div class="submit-bar">
                             <button type="submit" class="sheet-link is-solid" id="submit-btn"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span class="spin" aria-hidden="true"></span> <span id="submit-label">Submit application</span></button>
-                            <p class="submit-note">You can apply once per Google account. Check your answers before you send.</p>
+                            <p class="submit-note">Each Google account can apply once every 60 days. Check your answers before you send.</p>
                             <p class="form-msg is-error" id="form-msg" role="alert" hidden></p>
                         </div>
                     </section>
@@ -749,7 +765,12 @@
                     if (window.gtag) gtag('event', 'club_application_submitted');
                     return;
                 }
-                if (out.error === 'duplicate') showError('This Google account has already applied. To update your application, open a ticket in the Discord.');
+                if (out.error === 'cooldown') {
+                    let when = 'later';
+                    try { when = new Date(out.next).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }); } catch (e) {}
+                    showError(`You applied within the last ${out.days || 60} days. You can apply again on <strong>${when}</strong>. To update your current application, open a ticket in the Discord.`);
+                }
+                else if (out.error === 'duplicate') showError('This Google account has already applied. To update your application, open a ticket in the Discord.');
                 else if (out.error === 'auth') { signOut(); card.classList.add('is-flagged'); showError('Your Google sign-in couldn\'t be verified. Please sign in again. Your answers are saved.', 'auth'); }
                 else if (out.error === 'too_fast') showError('That was very fast. Please take a moment to review your answers, then submit again.');
                 else showError('Something went wrong on our side. Please try again in a minute, or open a ticket in the Discord.');
