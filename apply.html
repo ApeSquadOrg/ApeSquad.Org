@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-8868N4WQZJ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-8868N4WQZJ');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Unlisted: shared from Discord only. Not in the nav or sitemap, and search engines are asked to skip it. -->
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Apply to join the APES Club, Ape Squad's members club for THE FINALS community.">
+    <title>APES Club Application | Ape Squad</title>
+
+    <!-- Share preview (Discord, X, etc.) -->
+    <meta property="og:site_name" content="Ape Squad">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://apesquad.org/apply">
+    <meta property="og:title" content="APES Club Application">
+    <meta property="og:description" content="Invite only. Sign in with Google, answer 20 questions, and we'll follow up in a Discord ticket.">
+    <meta property="og:image" content="https://apesquad.org/images/backgrounds/club.jpg">
+    <meta property="og:image:width" content="2560">
+    <meta property="og:image:height" content="1440">
+    <meta property="og:image:alt" content="Ape Squad">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@apesquadorg">
+    <meta name="twitter:title" content="APES Club Application">
+    <meta name="twitter:description" content="Invite only. Sign in with Google, answer 20 questions, and we'll follow up in a Discord ticket.">
+    <meta name="twitter:image" content="https://apesquad.org/images/backgrounds/club.jpg">
+    <meta name="theme-color" content="#080808">
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="manifest" href="/favicons/site.webmanifest">
+    <link rel="mask-icon" href="/favicons/safari-pinned-tab.svg" color="#ff6f24">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800;900&family=Saira+Condensed:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css?v=2026121106">
+
+    <!-- Google sign-in -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <style>
+        /* ===== Application page (kept here so the shared stylesheet stays untouched) ===== */
+        .app-head { overflow: hidden; }
+        .app-head::after {
+            content: ""; position: absolute; inset: auto -10% -60% 35%; height: 120%;
+            background: radial-gradient(closest-side, rgba(217, 39, 127, 0.22), rgba(255, 111, 36, 0.08) 55%, transparent 75%);
+            pointer-events: none; z-index: -1;
+        }
+        .app-head .mega span { display: block; background: var(--jersey-gradient-fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .app-meta { display: flex; flex-wrap: wrap; gap: 0.6rem 2.5rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+        .app-meta li { display: flex; flex-direction: column; gap: 0.15rem; }
+        .app-meta b { font-family: var(--font-ui); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+        .app-meta span { font-size: 0.98rem; color: var(--pure-white); }
+
+        /* Side index with live progress */
+        .app-progress { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.9rem 0 0.2rem; }
+        .app-progress-top { display: flex; justify-content: space-between; align-items: baseline; }
+        .app-progress-num { font-family: var(--font-headline); font-weight: 900; font-size: 2.4rem; line-height: 0.9; color: var(--pure-white); }
+        .app-progress-num small { font-size: 1.2rem; color: var(--dim); }
+        .app-bar { height: 4px; background: var(--rule); border-radius: 2px; overflow: hidden; }
+        .app-bar i { display: block; height: 100%; width: 0; background: var(--jersey-gradient-fire); transition: width 0.35s ease; }
+        .doc-toc ol a .done { margin-left: auto; color: var(--accent); opacity: 0; transition: opacity 0.2s; }
+        .doc-toc ol a { grid-template-columns: 2rem minmax(0, 1fr) auto; }
+        .doc-toc ol a.is-done .done { opacity: 1; }
+        .toc-help { font-size: 0.85rem; line-height: 1.5; color: var(--dim); margin: 0.5rem 0 0; }
+        .toc-help a { color: var(--pure-white); text-decoration: underline; text-underline-offset: 3px; }
+
+        /* Sections */
+        .app-body { max-width: 52rem; }
+        .app-sec { padding: 0 0 3.25rem; scroll-margin-top: 110px; }
+        .app-sec + .app-sec { padding-top: 2.25rem; border-top: 1px solid var(--rule); }
+        .app-sec-head { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.25rem; }
+        .app-sec-head .n { font-family: var(--font-ui); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.08em; color: var(--accent); }
+        .app-sec-head h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); text-align: left; margin: 0; line-height: 0.9; }
+        .app-sec-intro { margin: -0.6rem 0 1.5rem; font-size: 1rem; line-height: 1.6; color: #c4c4ce; max-width: 62ch; }
+
+        /* Criteria grid */
+        .criteria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin: 0 0 1.5rem; padding: 0; list-style: none; }
+        .criteria li { background: var(--midnight-black); padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.35rem; }
+        .criteria li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        .criteria b { font-family: var(--font-headline); font-weight: 900; font-size: 1.45rem; line-height: 0.95; text-transform: uppercase; letter-spacing: 0.02em; color: var(--pure-white); }
+        .criteria b em { font-style: normal; color: var(--accent); margin-right: 0.4rem; }
+        .criteria span { font-size: 0.92rem; line-height: 1.5; color: #b4b4c0; }
+        .fine { margin: 0 0 1.25rem; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: rgba(255, 255, 255, 0.03); }
+        .fine p { margin: 0 0 0.6rem; font-size: 0.92rem; line-height: 1.55; color: #b4b4c0; max-width: none; }
+        .fine p:last-child { margin: 0; }
+        .fine strong { color: var(--pure-white); font-weight: 600; }
+
+        /* Sign-in card */
+        .signin { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.25rem 2rem; align-items: center; padding: 1.5rem; border: 1px solid var(--rule); background: linear-gradient(135deg, rgba(97, 33, 158, 0.16), rgba(255, 111, 36, 0.06)); }
+        .signin h3 { font-size: 1.9rem; margin: 0 0 0.35rem; text-align: left; }
+        .signin p { margin: 0; font-size: 0.95rem; line-height: 1.5; color: #c4c4ce; }
+        .signin-btn[hidden] { display: none; }
+        .signin-btn { min-height: 44px; display: flex; align-items: center; justify-content: flex-end; }
+        .who { display: none; grid-column: 1 / -1; align-items: center; gap: 1rem; }
+        .who img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+        .who .who-text { display: flex; flex-direction: column; min-width: 0; }
+        .who .who-name { font-family: var(--font-headline); font-weight: 900; font-size: 1.6rem; line-height: 1; text-transform: uppercase; }
+        .who .who-mail { font-size: 0.92rem; color: var(--dim); overflow: hidden; text-overflow: ellipsis; }
+        .who .who-tag { margin-left: auto; display: inline-flex; align-items: center; gap: 0.45rem; font-family: var(--font-ui); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: #5ee29a; }
+        .link-btn { background: none; border: 0; padding: 0; font: inherit; font-size: 0.85rem; color: var(--dim); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+        .link-btn:hover { color: var(--pure-white); }
+        .signin.is-signed .who { display: flex; }
+        .signin.is-signed .signin-copy, .signin.is-signed .signin-btn { display: none; }
+        .signin.is-flagged { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+        .setup-note { grid-column: 1 / -1; margin: 0; padding: 0.8rem 1rem; font-size: 0.88rem; color: #ffd2b8; background: rgba(255, 111, 36, 0.1); border: 1px dashed rgba(255, 111, 36, 0.5); }
+
+        /* Questions */
+        .q { margin: 0; border: 0; padding: 1.6rem 0; min-width: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+        .app-sec-head + .q, .app-sec-intro + .q, .app-sec-head + .q-row .q, .app-sec-head + .q-row { padding-top: 0.25rem; }
+        .q-label {
+            display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: start; gap: 0 0.9rem;
+            width: 100%; margin: 0 0 0.85rem; padding: 0;
+            font-family: var(--font-body); font-weight: 600; font-size: 1.08rem; line-height: 1.45; letter-spacing: 0;
+            text-transform: none; color: #f2f2f6; max-width: 46rem;
+        }
+        .q-label .qn {
+            display: inline-flex; align-items: center; justify-content: center; height: 1.6rem; margin-top: 0.05rem;
+            border: 1px solid rgba(255, 111, 36, 0.45); border-radius: 3px;
+            font-family: var(--font-ui); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em; color: var(--accent);
+        }
+        .q-label .opt { display: inline-block; margin-left: 0.5rem; padding: 0.05rem 0.45rem; border-radius: 3px; background: rgba(255, 255, 255, 0.07); font-family: var(--font-ui); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); vertical-align: 0.12em; }
+        .q-help { margin: -0.45rem 0 0.85rem 3.15rem; font-size: 0.9rem; line-height: 1.5; color: var(--dim); max-width: 44rem; }
+        .q-field { margin-left: 3.15rem; }
+        .q-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.75rem; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+        .q-row .q { border-bottom: 0; }
+        fieldset.q > legend.q-label { float: left; }
+        fieldset.q > legend.q-label + * { clear: both; }
+        .app-sec > .q:last-child, .app-sec > .q-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+        .inp {
+            width: 100%; padding: 0.85rem 1rem; border: 1px solid var(--rule); border-radius: 3px;
+            background: rgba(255, 255, 255, 0.035); color: var(--pure-white);
+            font: 500 1rem/1.5 var(--font-body); transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+        }
+        .inp::placeholder { color: rgba(255, 255, 255, 0.32); }
+        .inp:hover { border-color: rgba(255, 255, 255, 0.28); }
+        .inp:focus { outline: none; border-color: var(--accent); background: rgba(255, 255, 255, 0.06); box-shadow: 0 0 0 3px rgba(255, 111, 36, 0.18); }
+        textarea.inp { min-height: 7.5rem; resize: vertical; }
+        select.inp { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--accent) 50%), linear-gradient(135deg, var(--accent) 50%, transparent 50%); background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 2.5rem; }
+        select.inp option { background: #121217; }
+        .count { display: block; text-align: right; margin-top: 0.3rem; font-family: var(--font-ui); font-size: 0.75rem; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.35); }
+
+        /* Choice chips (radio + checkbox) */
+        .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .chip { position: relative; }
+        .chip input { position: absolute; opacity: 0; pointer-events: none; }
+        .chip span {
+            display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.55rem 1.05rem;
+            border: 1px solid var(--rule); border-radius: 3px; cursor: pointer; user-select: none;
+            font-family: var(--font-ui); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: #cfcfd8;
+            transition: border-color 0.15s, background 0.15s, color 0.15s;
+        }
+        .chip span:hover { border-color: rgba(255, 255, 255, 0.35); color: var(--pure-white); }
+        .chip input:checked + span { border-color: var(--accent); background: rgba(255, 111, 36, 0.14); color: var(--pure-white); }
+        .chip input[type="checkbox"]:checked + span::before { content: "\f00c"; font: 900 0.8rem "Font Awesome 6 Free"; color: var(--accent); }
+        .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+        /* 1-10 rating */
+        .rate { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.3rem; }
+        .rate .chip span { width: 100%; justify-content: center; padding: 0.5rem 0; font-family: var(--font-headline); font-weight: 900; font-size: 1.3rem; letter-spacing: 0; }
+        .rate-ends { display: flex; justify-content: space-between; margin-top: 0.35rem; font-family: var(--font-ui); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+        .rate-group + .rate-group { margin-top: 1rem; }
+        .rate-group h4 { font-family: var(--font-body); font-weight: 500; font-size: 0.92rem; letter-spacing: 0; text-transform: none; color: #c4c4ce; margin: 0 0 0.5rem; line-height: 1.3; text-align: left; }
+
+        .reveal { margin-top: 0.75rem; }
+        .reveal[hidden] { display: none; }
+
+        /* Errors */
+        .q.is-bad .inp, .q.is-bad .chip span { border-color: #ff5a5a; }
+        .q-err { display: none; margin: 0.5rem 0 0 3.15rem; font-size: 0.85rem; color: #ff8a8a; }
+        
+        .q.is-bad .q-err { display: block; }
+
+        .q:has(> .agree) { border-bottom: 0; padding-bottom: 0; }
+        .agree { display: flex; gap: 0.85rem; align-items: flex-start; padding: 1rem 1.1rem; border: 1px solid var(--rule); cursor: pointer; }
+        .agree input { width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; accent-color: var(--jersey-orange); flex: none; }
+        .agree span { font-size: 0.95rem; line-height: 1.5; color: #d4d4dc; }
+        .q.is-bad .agree { border-color: #ff5a5a; }
+
+        /* Honeypot: invisible to people, tempting to bots */
+        .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+
+        /* Submit */
+        .submit-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+        .submit-bar .sheet-link { font-size: 1.05rem; padding: 0.95rem 1.6rem; cursor: pointer; }
+        .submit-bar .sheet-link[disabled] { opacity: 0.55; cursor: wait; }
+        .submit-note { margin: 0; font-size: 0.88rem; color: var(--dim); max-width: 44ch; }
+        .form-msg { flex-basis: 100%; margin: 0; padding: 0.85rem 1rem; font-size: 0.95rem; border: 1px solid; max-width: none; }
+        .form-msg[hidden] { display: none; }
+        .form-msg.is-error { color: #ffb4b4; border-color: rgba(255, 90, 90, 0.5); background: rgba(255, 90, 90, 0.08); }
+        .form-msg a { color: var(--pure-white); text-decoration: underline; }
+        .spin { width: 1rem; height: 1rem; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
+        .is-sending .spin { display: inline-block; }
+        .is-sending .fa-paper-plane { display: none; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Done screen */
+        .done-screen { display: none; padding: 1rem 0 3rem; }
+        .done-screen .mega { font-family: var(--font-headline); font-weight: 900; text-transform: uppercase; line-height: 0.82; font-size: clamp(3.6rem, 8vw, 7rem); margin: 0.6rem 0 1.25rem; text-align: left; }
+        .done-screen .mega span { display: block; background: var(--jersey-gradient-fire); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .done-screen p { color: #c4c4ce; }
+        .done-screen .steps { margin: 1.75rem 0 2rem; max-width: 36rem; }
+        .is-complete .app-form { display: none; }
+        .is-complete .done-screen { display: block; }
+
+        @media (max-width: 960px) {
+            .doc-toc ol { display: none; }
+            .doc-toc { padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule); }
+            .app-sec { scroll-margin-top: 95px; }
+        }
+        @media (max-width: 640px) {
+            .criteria { grid-template-columns: minmax(0, 1fr); }
+            .q-row { grid-template-columns: minmax(0, 1fr); }
+            .q-help, .q-field, .q-err { margin-left: 0; }
+            .q-label { grid-template-columns: auto minmax(0, 1fr); gap: 0 0.7rem; font-size: 1.02rem; }
+            .q-label .qn { padding: 0 0.4rem; }
+            .q-row { border-bottom: 0; }
+            .q-row .q { border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+            .signin { grid-template-columns: minmax(0, 1fr); padding: 1.15rem; }
+            .signin-btn { justify-content: flex-start; }
+            .who .who-tag { display: none; }
+            .rate { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+            .submit-bar .sheet-link { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar"></header> <!-- Populated by main.js -->
+
+    <main id="app">
+        <section class="doc-head app-head" aria-labelledby="doc-title">
+            <div class="sheet-bar sheet-bar--top"><span><span class="on">APES Club</span></span><span>Invite only</span></div>
+            <h1 id="doc-title" class="mega">Club<span>application</span></h1>
+            <p class="doc-lead">Club membership is reserved for esteemed members of the Ape Squad community who were invited for their own unique merits. Admittance means representing Ape Squad at the highest level, and all members are expected to uphold our values, brand image and reputation both inside and outside the community.</p>
+            <ul class="app-meta">
+                <li><b>Questions</b><span>20, about 15 minutes</span></li>
+                <li><b>Sign-in</b><span>Google account</span></li>
+                <li><b>Replies</b><span>Discord tickets only</span></li>
+            </ul>
+        </section>
+
+        <section class="doc flow">
+            <nav class="doc-toc" aria-label="Application sections">
+                <span class="toc-label">Your progress</span>
+                <div class="app-progress" aria-live="polite">
+                    <div class="app-progress-top"><span class="app-progress-num" id="prog-num">0<small>/19</small></span><span class="toc-label">Required</span></div>
+                    <div class="app-bar"><i id="prog-bar"></i></div>
+                </div>
+                <ol>
+                    <li><a href="#before" data-sec="before">Before you apply<i class="fa-solid fa-check done" aria-hidden="true"></i></a></li>
+                    <li><a href="#signin" data-sec="signin">Sign in<i class="fa-solid fa-check done" aria-hidden="true"></i></a></li>
+                    <li><a href="#about" data-sec="about">About you<i class="fa-solid fa-check done" aria-hidden="true"></i></a></li>
+                    <li><a href="#game" data-sec="game">Your game<i class="fa-solid fa-check done" aria-hidden="true"></i></a></li>
+                    <li><a href="#community" data-sec="community">Community<i class="fa-solid fa-check done" aria-hidden="true"></i></a></li>
+                    <li><a href="#scenarios" data-sec="scenarios">Scenarios<i class="fa-solid fa-check done" aria-hidden="true"></i></a></li>
+                    <li><a href="#final" data-sec="final">Final words<i class="fa-solid fa-check done" aria-hidden="true"></i></a></li>
+                </ol>
+                <p class="toc-help">Your answers are saved on this device as you type. Questions? Open a ticket in the <a href="https://discord.gg/apesquad" target="_blank" rel="noopener noreferrer">Discord</a>, not a DM to staff.</p>
+            </nav>
+
+            <div class="app-body">
+                <form class="app-form" id="app-form" novalidate>
+
+                    <!-- 01 Before you apply -->
+                    <section class="app-sec" id="before" data-sec="before">
+                        <div class="app-sec-head"><span class="n">01</span><h2>Before you apply</h2></div>
+                        <p class="app-sec-intro">Ape Squad is a members club. We invite a wide variety of community contributors, from professionals, rank grinders, content creators and notable individuals to active community members, organization staff and affiliates, partners and more. The goal is to be accepting of all members.</p>
+                        <h3 class="steps-title" style="margin-bottom:1rem">Club member criteria</h3>
+                        <ul class="criteria">
+                            <li><b><em>01</em>Mission &amp; culture alignment</b><span>Shares the club's core values, respects its purpose, and helps preserve a positive, welcoming environment.</span></li>
+                            <li><b><em>02</em>Respect &amp; etiquette</b><span>Treats fellow members, staff and community members with courtesy, sportsmanship and fairness.</span></li>
+                            <li><b><em>03</em>Patience</b><span>Remains calm and level-headed under pressure, especially during heated conversations.</span></li>
+                            <li><b><em>04</em>Integrity &amp; constructive communication</b><span>Communicates honestly and constructively, supports unity over division, and upholds the club's bylaws and rules.</span></li>
+                            <li><b><em>05</em>Consistent engagement</b><span>Attends activities regularly and supports club events.</span></li>
+                            <li><b><em>06</em>Willing to pitch in</b><span>Volunteers to help and follows through reliably on commitments.</span></li>
+                            <li><b><em>07</em>Server guidelines</b><span>Follows both Discord's official <a href="https://discord.com/terms" target="_blank" rel="noopener noreferrer" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Terms of Service</a> and the APE SQUAD community rules.</span></li>
+                        </ul>
+                        <div class="fine">
+                            <p><strong>Club vouches</strong> are endorsements from an Ape Squad staff member or existing club member who can speak to your character and personally support your admission into the club. Vouches are not required for consideration and do not guarantee acceptance. All vouches are subject to verification.</p>
+                            <p><strong>APES Club membership is reviewed at the discretion of Ape Squad.</strong> Ape Squad reserves the right to modify, suspend or revoke membership status at any time, as well as set requirements and specifications for club admission.</p>
+                            <p><strong>All application questions go through the Discord ticket system only</strong>, not DMs with Ape Squad staff members.</p>
+                        </div>
+                        <div class="q" data-req data-kind="check">
+                            <label class="agree"><input type="checkbox" name="agree" value="Yes"><span>I've read the club criteria and understand that membership is reviewed at Ape Squad's discretion.</span></label>
+                            <p class="q-err">Please confirm you've read the criteria.</p>
+                        </div>
+                    </section>
+
+                    <!-- 02 Sign in -->
+                    <section class="app-sec" id="signin" data-sec="signin">
+                        <div class="app-sec-head"><span class="n">02</span><h2>Sign in</h2></div>
+                        <div class="signin" id="signin-card">
+                            <div class="signin-copy">
+                                <h3>Verify with Google</h3>
+                                <p>This confirms you're a real person and keeps it to one application per account. We never see your password and don't post anything.</p>
+                            </div>
+                            <div class="signin-btn" id="gsi-btn"></div>
+                            <div class="who" id="who">
+                                <img id="who-pic" alt="" referrerpolicy="no-referrer">
+                                <div class="who-text">
+                                    <span class="who-name" id="who-name"></span>
+                                    <span class="who-mail" id="who-mail"></span>
+                                    <button type="button" class="link-btn" id="signout">Not you? Use another account</button>
+                                </div>
+                                <span class="who-tag"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Verified</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 03 About you -->
+                    <section class="app-sec" id="about" data-sec="about">
+                        <div class="app-sec-head"><span class="n">03</span><h2>About you</h2></div>
+                        <div class="q-row">
+                            <div class="q" data-req>
+                                <label class="q-label" for="f-discord"><span class="qn">01</span>Discord username</label>
+                                <div class="q-field"><input class="inp" id="f-discord" name="discord" type="text" maxlength="40" autocomplete="off" placeholder="yourname"></div>
+                                <p class="q-err">Enter your Discord username.</p>
+                            </div>
+                            <div class="q" data-req data-kind="embark">
+                                <label class="q-label" for="f-embark"><span class="qn">02</span>Embark ID</label>
+                                <div class="q-field"><input class="inp" id="f-embark" name="embark" type="text" maxlength="40" autocomplete="off" placeholder="name#1234"></div>
+                                <p class="q-err">Use the full ID with the # and 4 digits, like name#1234.</p>
+                            </div>
+                        </div>
+                        <fieldset class="q" data-req data-kind="radio">
+                            <legend class="q-label"><span class="qn">03</span>Region &amp; timezone</legend>
+                            <div class="q-field">
+                                <div class="chips">
+                                    <label class="chip"><input type="radio" name="region" value="NA East"><span>NA East</span></label>
+                                    <label class="chip"><input type="radio" name="region" value="NA West"><span>NA West</span></label>
+                                    <label class="chip"><input type="radio" name="region" value="EU"><span>EU</span></label>
+                                    <label class="chip"><input type="radio" name="region" value="South America"><span>South America</span></label>
+                                    <label class="chip"><input type="radio" name="region" value="Asia"><span>Asia</span></label>
+                                    <label class="chip"><input type="radio" name="region" value="Oceania"><span>Oceania</span></label>
+                                    <label class="chip"><input type="radio" name="region" value="Other"><span>Other</span></label>
+                                </div>
+                                <input class="inp" style="margin-top:0.75rem" id="f-tz" name="timezone" type="text" maxlength="60" aria-label="Your timezone" placeholder="Your timezone">
+                            </div>
+                            <p class="q-err">Pick your region.</p>
+                        </fieldset>
+                        <div class="q" data-req>
+                            <label class="q-label" for="f-vouches"><span class="qn">04</span>Who are your vouches for joining APE SQUAD?</label>
+                            <p class="q-help">Discord usernames of staff or club members. Write "None" if you don't have any.</p>
+                            <div class="q-field"><input class="inp" id="f-vouches" name="vouches" type="text" maxlength="300" placeholder="e.g. member1, member2"></div>
+                            <p class="q-err">Add your vouches, or write "None".</p>
+                        </div>
+                        <div class="q" data-req>
+                            <label class="q-label" for="f-why"><span class="qn">05</span>Why do you want to join APE SQUAD?</label>
+                            <div class="q-field"><textarea class="inp" id="f-why" name="why" maxlength="1500" data-count></textarea></div>
+                            <p class="q-err">Tell us why you want to join.</p>
+                        </div>
+                    </section>
+
+                    <!-- 04 Your game -->
+                    <section class="app-sec" id="game" data-sec="game">
+                        <div class="app-sec-head"><span class="n">04</span><h2>Your game</h2></div>
+                        <div class="q-row">
+                            <div class="q" data-req>
+                                <label class="q-label" for="f-season"><span class="qn">06</span>What season did you start playing THE FINALS?</label>
+                                <div class="q-field"><input class="inp" id="f-season" name="season" type="text" maxlength="40" placeholder="e.g. Season 1, Open Beta"></div>
+                                <p class="q-err">Tell us when you started.</p>
+                            </div>
+                            <div class="q" data-req>
+                                <label class="q-label" for="f-rs"><span class="qn">07</span>What is your current ranked RS score this season?</label>
+                                <div class="q-field"><input class="inp" id="f-rs" name="rs" type="text" inputmode="numeric" maxlength="20" placeholder="e.g. 42500 or Unranked"></div>
+                                <p class="q-err">Enter your RS score, or "Unranked".</p>
+                            </div>
+                        </div>
+                        <fieldset class="q" data-req data-kind="radio">
+                            <legend class="q-label"><span class="qn">08</span>How many esports clubs have you been in during the last six months?</legend>
+                            <div class="q-field chips">
+                                <label class="chip"><input type="radio" name="clubs" value="0"><span>0</span></label>
+                                <label class="chip"><input type="radio" name="clubs" value="1"><span>1</span></label>
+                                <label class="chip"><input type="radio" name="clubs" value="2"><span>2</span></label>
+                                <label class="chip"><input type="radio" name="clubs" value="3"><span>3</span></label>
+                                <label class="chip"><input type="radio" name="clubs" value="4"><span>4</span></label>
+                                <label class="chip"><input type="radio" name="clubs" value="5+"><span>5+</span></label>
+                            </div>
+                            <p class="q-err">Pick a number.</p>
+                        </fieldset>
+                        <fieldset class="q" data-req data-kind="rate">
+                            <legend class="q-label"><span class="qn">09</span>How active are you? Rate yourself from 1 to 10.</legend>
+                            <div class="q-field">
+                                <div class="rate-group">
+                                    <h4>In the Discord</h4>
+                                    <div class="rate" data-rate="active_discord"></div>
+                                </div>
+                                <div class="rate-group">
+                                    <h4>In THE FINALS</h4>
+                                    <div class="rate" data-rate="active_finals"></div>
+                                    <div class="rate-ends"><span>Rarely</span><span>Every day</span></div>
+                                </div>
+                            </div>
+                            <p class="q-err">Rate both.</p>
+                        </fieldset>
+                        <fieldset class="q" data-req data-kind="radio">
+                            <legend class="q-label"><span class="qn">10</span>Do you play THE FINALS on console or PC?</legend>
+                            <div class="q-field chips">
+                                <label class="chip"><input type="radio" name="platform" value="PC"><span><i class="fa-solid fa-desktop" aria-hidden="true"></i> PC</span></label>
+                                <label class="chip"><input type="radio" name="platform" value="PlayStation"><span><i class="fa-brands fa-playstation" aria-hidden="true"></i> PlayStation</span></label>
+                                <label class="chip"><input type="radio" name="platform" value="Xbox"><span><i class="fa-brands fa-xbox" aria-hidden="true"></i> Xbox</span></label>
+                                <label class="chip"><input type="radio" name="platform" value="PC and console"><span>Both</span></label>
+                            </div>
+                            <p class="q-err">Pick your platform.</p>
+                        </fieldset>
+                    </section>
+
+                    <!-- 05 Community -->
+                    <section class="app-sec" id="community" data-sec="community">
+                        <div class="app-sec-head"><span class="n">05</span><h2>Community</h2></div>
+                        <div class="q" data-req>
+                            <label class="q-label" for="f-atmo"><span class="qn">11</span>What kind of atmosphere can you bring into APE SQUAD?</label>
+                            <div class="q-field"><textarea class="inp" id="f-atmo" name="atmosphere" maxlength="1500" data-count></textarea></div>
+                            <p class="q-err">Tell us what you'd bring.</p>
+                        </div>
+                        <fieldset class="q" data-req data-kind="radio">
+                            <legend class="q-label"><span class="qn">12</span>Have you taken part in any Ape Squad hosted events?</legend>
+                            <div class="q-field">
+                                <div class="chips">
+                                    <label class="chip"><input type="radio" name="events" value="Yes" data-reveal="events-which"><span>Yes</span></label>
+                                    <label class="chip"><input type="radio" name="events" value="No"><span>No</span></label>
+                                </div>
+                                <div class="reveal" id="events-which" hidden><input class="inp" name="events_which" type="text" maxlength="300" aria-label="Which events?" placeholder="Which ones? e.g. Classics I 2026"></div>
+                            </div>
+                            <p class="q-err">Pick yes or no.</p>
+                        </fieldset>
+                        <fieldset class="q" data-req data-kind="checks">
+                            <legend class="q-label"><span class="qn">13</span>Have you bought the TGM25 or TGM26 Ape Squad bundle, or Ape Squad merch?</legend>
+                            <p class="q-help">Pick all that apply.</p>
+                            <div class="q-field chips" data-none="None">
+                                <label class="chip"><input type="checkbox" name="purchases" value="TGM25 bundle"><span>TGM25 bundle</span></label>
+                                <label class="chip"><input type="checkbox" name="purchases" value="TGM26 bundle"><span>TGM26 bundle</span></label>
+                                <label class="chip"><input type="checkbox" name="purchases" value="Merch"><span>Merch</span></label>
+                                <label class="chip"><input type="checkbox" name="purchases" value="None"><span>Not yet</span></label>
+                            </div>
+                            <p class="q-err">Pick at least one, or "Not yet".</p>
+                        </fieldset>
+                        <fieldset class="q" data-req data-kind="checks">
+                            <legend class="q-label"><span class="qn">14</span>Do you follow any of our social media?</legend>
+                            <p class="q-help">Pick all that apply.</p>
+                            <div class="q-field chips" data-none="None">
+                                <label class="chip"><input type="checkbox" name="socials" value="X"><span><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> X</span></label>
+                                <label class="chip"><input type="checkbox" name="socials" value="Twitch"><span><i class="fa-brands fa-twitch" aria-hidden="true"></i> Twitch</span></label>
+                                <label class="chip"><input type="checkbox" name="socials" value="YouTube"><span><i class="fa-brands fa-youtube" aria-hidden="true"></i> YouTube</span></label>
+                                <label class="chip"><input type="checkbox" name="socials" value="Spotify"><span><i class="fa-brands fa-spotify" aria-hidden="true"></i> Spotify</span></label>
+                                <label class="chip"><input type="checkbox" name="socials" value="None"><span>None yet</span></label>
+                            </div>
+                            <p class="q-err">Pick at least one, or "None yet".</p>
+                        </fieldset>
+                    </section>
+
+                    <!-- 06 Scenarios -->
+                    <section class="app-sec" id="scenarios" data-sec="scenarios">
+                        <div class="app-sec-head"><span class="n">06</span><h2>Scenarios</h2></div>
+                        <p class="app-sec-intro">There are no trick questions. Tell us honestly what you'd do.</p>
+                        <div class="q" data-req>
+                            <label class="q-label" for="f-s1"><span class="qn">15</span>Another player in the Discord comes to you about a member's skill level, then says toxic things about them. How do you respond?</label>
+                            <div class="q-field"><textarea class="inp" id="f-s1" name="scenario_toxic" maxlength="1500" data-count></textarea></div>
+                            <p class="q-err">Answer this scenario.</p>
+                        </div>
+                        <div class="q" data-req>
+                            <label class="q-label" for="f-s2"><span class="qn">16</span>Someone in voice chat says something outright rude to another club member. How do you react?</label>
+                            <div class="q-field"><textarea class="inp" id="f-s2" name="scenario_voice" maxlength="1500" data-count></textarea></div>
+                            <p class="q-err">Answer this scenario.</p>
+                        </div>
+                        <div class="q" data-req>
+                            <label class="q-label" for="f-s3"><span class="qn">17</span>Someone in your game starts bashing APE SQUAD or says something rude about the organization. How do you approach it?</label>
+                            <div class="q-field"><textarea class="inp" id="f-s3" name="scenario_bash" maxlength="1500" data-count></textarea></div>
+                            <p class="q-err">Answer this scenario.</p>
+                        </div>
+                    </section>
+
+                    <!-- 07 Final words -->
+                    <section class="app-sec" id="final" data-sec="final">
+                        <div class="app-sec-head"><span class="n">07</span><h2>Final words</h2></div>
+                        <div class="q">
+                            <label class="q-label" for="f-improve"><span class="qn">18</span>Anything you'd like added or improved to make Ape Squad better?<span class="opt">Optional</span></label>
+                            <div class="q-field"><textarea class="inp" id="f-improve" name="improve" maxlength="1500" data-count></textarea></div>
+                        </div>
+                        <div class="q">
+                            <label class="q-label" for="f-closing"><span class="qn">19</span>Closing remarks<span class="opt">Optional</span></label>
+                            <div class="q-field"><textarea class="inp" id="f-closing" name="closing" maxlength="1500" data-count></textarea></div>
+                        </div>
+                        <div class="q" data-kind="age">
+                            <label class="q-label" for="f-age"><span class="qn">20</span>What is your age?<span class="opt">Optional</span></label>
+                            <div class="q-field"><input class="inp" id="f-age" name="age" type="number" min="13" max="99" inputmode="numeric" style="max-width:10rem"></div>
+                            <p class="q-err">Enter an age between 13 and 99, or leave it blank.</p>
+                        </div>
+
+                        <!-- Honeypot -->
+                        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+                        <div class="submit-bar">
+                            <button type="submit" class="sheet-link is-solid" id="submit-btn"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i><span class="spin" aria-hidden="true"></span> <span id="submit-label">Submit application</span></button>
+                            <p class="submit-note">You can apply once per Google account. Check your answers before you send.</p>
+                            <p class="form-msg is-error" id="form-msg" role="alert" hidden></p>
+                        </div>
+                    </section>
+                </form>
+
+                <!-- Shown after a successful submit -->
+                <section class="done-screen" id="done" tabindex="-1" aria-labelledby="done-title">
+                    <span class="sec-label">Application received</span>
+                    <h2 class="mega" id="done-title">You're<span>in the queue</span></h2>
+                    <p>Thanks, <strong id="done-name" style="color:#fff"></strong>. Your application is with the Ape Squad team.</p>
+                    <ol class="steps">
+                        <li><span>1/</span>Staff review your answers and verify your vouches.</li>
+                        <li><span>2/</span>We'll reach out to you in a Discord ticket. Keep DMs from the server open.</li>
+                        <li><span>3/</span>Questions in the meantime? Open a ticket, not a DM to staff.</li>
+                    </ol>
+                    <a class="sheet-link" href="https://discord.gg/apesquad" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-discord" aria-hidden="true"></i> Back to the Discord</a>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer"></footer> <!-- Populated by main.js -->
+
+    <script src="/js/main.js"></script>
+    <script>
+    (() => {
+        /* ======================================================
+           SETUP: paste your two values here (see setup guide)
+           ====================================================== */
+        const CONFIG = {
+            // Google Cloud → APIs & Services → Credentials → OAuth client ID (Web application)
+            GOOGLE_CLIENT_ID: '510735090366-94felcm6micnuur69gjpi0dmjdso3qsr.apps.googleusercontent.com',
+            // Apps Script → Deploy → Web app URL (ends in /exec)
+            SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzU0JldmV6kfYj-qkJUpCX2c-MMk4Nw_l2FsT7kT-ZNX4NA-otI37JaDnwenWjmhVYofw/exec',
+        };
+        const READY = !CONFIG.GOOGLE_CLIENT_ID.startsWith('PASTE') && !CONFIG.SCRIPT_URL.startsWith('PASTE');
+        const DRAFT_KEY = 'apes-club-application-draft';
+        const startedAt = Date.now();
+
+        const $ = (s, el = document) => el.querySelector(s);
+        const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+        const form = $('#app-form');
+        const card = $('#signin-card');
+        const msg = $('#form-msg');
+        let credential = null, user = null;
+
+        /* ---------- Build the 1–10 rating rows ---------- */
+        $$('[data-rate]').forEach((row) => {
+            const name = row.dataset.rate;
+            for (let i = 1; i <= 10; i++) {
+                row.insertAdjacentHTML('beforeend', `<label class="chip"><input type="radio" name="${name}" value="${i}" aria-label="${i} out of 10"><span>${i}</span></label>`);
+            }
+        });
+
+        /* ---------- Timezone guess ---------- */
+        const tz = $('#f-tz');
+        try { tz.placeholder = 'Your timezone, e.g. ' + Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+
+        /* ---------- Character counters ---------- */
+        $$('textarea[data-count]').forEach((ta) => {
+            const c = document.createElement('span');
+            c.className = 'count';
+            ta.after(c);
+            const upd = () => { c.textContent = ta.value.length + ' / ' + ta.maxLength; };
+            ta.addEventListener('input', upd); ta._count = upd; upd();
+        });
+
+        /* ---------- "None" chips clear the others, and vice versa ---------- */
+        $$('[data-none]').forEach((group) => {
+            const none = group.dataset.none;
+            group.addEventListener('change', (e) => {
+                if (!e.target.checked) return;
+                $$('input', group).forEach((i) => {
+                    if (e.target.value === none ? i !== e.target : i.value === none) i.checked = false;
+                });
+            });
+        });
+
+        /* ---------- Reveal follow-up fields ---------- */
+        const syncReveals = () => {
+            $$('input[data-reveal]').forEach((i) => {
+                const target = document.getElementById(i.dataset.reveal);
+                const group = $$(`input[name="${i.name}"]`);
+                target.hidden = !group.some((g) => g.checked && g.dataset.reveal);
+            });
+        };
+
+        /* ---------- Reading values ---------- */
+        const values = () => {
+            const data = {};
+            new FormData(form).forEach((v, k) => { data[k] = data[k] ? data[k] + ', ' + v : String(v).trim(); });
+            return data;
+        };
+
+        /* ---------- Validation ---------- */
+        const checkQ = (q) => {
+            const kind = q.dataset.kind || 'text';
+            const val = (n) => (form.elements[n] ? String(form.elements[n].value || '').trim() : '');
+            if (kind === 'check') return $('input', q).checked;
+            if (kind === 'radio') return !!$('input[type=radio]:checked', q);
+            if (kind === 'checks') return !!$('input[type=checkbox]:checked', q);
+            if (kind === 'rate') return $$('[data-rate]', q).every((r) => $('input:checked', r));
+            if (kind === 'age') { const a = val('age'); return !a || (+a >= 13 && +a <= 99); }
+            const field = $('.inp', q);
+            if (kind === 'embark') return /^.{2,}#\d{4}$/.test(field.value.trim());
+            return field.value.trim().length > 0;
+        };
+        const required = $$('.q[data-req]', form);
+
+        /* ---------- Progress + side index ---------- */
+        const progress = () => {
+            const done = required.filter(checkQ).length + (credential ? 1 : 0);
+            const total = required.length + 1;
+            $('#prog-num').innerHTML = `${done}<small>/${total}</small>`;
+            $('#prog-bar').style.width = (done / total * 100) + '%';
+            $$('.doc-toc ol a').forEach((a) => {
+                const sec = document.getElementById(a.dataset.sec);
+                const qs = $$('.q[data-req]', sec);
+                const ok = a.dataset.sec === 'signin' ? !!credential : a.dataset.sec === 'final' ? false : qs.every(checkQ);
+                a.classList.toggle('is-done', ok);
+            });
+        };
+
+        /* ---------- Draft saving (this device only) ---------- */
+        const saveDraft = () => {
+            try { localStorage.setItem(DRAFT_KEY, JSON.stringify([...new FormData(form)].filter(([k]) => k !== 'website'))); } catch (e) {}
+        };
+        const loadDraft = () => {
+            let pairs; try { pairs = JSON.parse(localStorage.getItem(DRAFT_KEY) || '[]'); } catch (e) { return; }
+            pairs.forEach(([k, v]) => {
+                $$(`[name="${CSS.escape(k)}"]`, form).forEach((el) => {
+                    if (el.type === 'radio' || el.type === 'checkbox') { if (el.value === v) el.checked = true; }
+                    else el.value = v;
+                });
+            });
+            $$('textarea[data-count]').forEach((t) => t._count && t._count());
+        };
+
+        form.addEventListener('input', (e) => {
+            const q = e.target.closest('.q');
+            if (q && q.classList.contains('is-bad') && checkQ(q)) q.classList.remove('is-bad');
+            syncReveals(); progress(); saveDraft();
+        });
+        form.addEventListener('change', (e) => form.dispatchEvent(new Event('input')));
+
+        /* ---------- Google sign-in ---------- */
+        const decode = (jwt) => {
+            const b = jwt.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+            return JSON.parse(decodeURIComponent(atob(b).split('').map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join('')));
+        };
+        const tokenFresh = () => user && user.exp * 1000 - Date.now() > 60 * 1000;
+
+        const onSignIn = (res) => {
+            credential = res.credential;
+            user = decode(credential);
+            $('#who-pic').src = user.picture || '/favicons/apple-touch-icon.png';
+            $('#who-name').textContent = user.given_name || user.name || 'Signed in';
+            $('#who-mail').textContent = user.email;
+            card.classList.add('is-signed');
+            card.classList.remove('is-flagged');
+            if (msg.dataset.reason === 'auth') { msg.hidden = true; delete msg.dataset.reason; }
+            progress();
+        };
+        const signOut = () => {
+            credential = null; user = null;
+            card.classList.remove('is-signed');
+            if (window.google) google.accounts.id.disableAutoSelect();
+            progress();
+        };
+        $('#signout').addEventListener('click', signOut);
+
+        const initGoogle = () => {
+            if (!READY) {
+                $('#gsi-btn').hidden = true;
+                card.insertAdjacentHTML('beforeend', '<p class="setup-note"><b>Setup needed:</b> add the Google client ID and Apps Script URL at the bottom of apply.html. Until then the sign-in button and submit are off.</p>');
+                return;
+            }
+            google.accounts.id.initialize({ client_id: CONFIG.GOOGLE_CLIENT_ID, callback: onSignIn, auto_select: false, cancel_on_tap_outside: true, context: 'signin', itp_support: true });
+            google.accounts.id.renderButton($('#gsi-btn'), { theme: 'filled_black', size: 'large', shape: 'rectangular', text: 'signin_with', logo_alignment: 'left', width: 260 });
+        };
+        (function waitForGoogle(tries) {
+            if (window.google && google.accounts && google.accounts.id) return initGoogle();
+            if (!READY) return initGoogle();
+            if (tries > 50) { card.insertAdjacentHTML('beforeend', '<p class="setup-note">Google sign-in didn\'t load. Check that an ad or tracker blocker isn\'t blocking accounts.google.com, then reload.</p>'); return; }
+            setTimeout(() => waitForGoogle(tries + 1), 100);
+        })(0);
+
+        /* ---------- Submit ---------- */
+        const showError = (html, reason) => {
+            msg.innerHTML = html; msg.hidden = false;
+            if (reason) msg.dataset.reason = reason; else delete msg.dataset.reason;
+        };
+        const busy = (on) => {
+            const b = $('#submit-btn');
+            b.disabled = on; b.classList.toggle('is-sending', on);
+            $('#submit-label').textContent = on ? 'Sending…' : 'Submit application';
+        };
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            msg.hidden = true;
+
+            // 1. Check every required answer
+            const bad = required.concat($$('.q[data-kind="age"]', form)).filter((q) => !checkQ(q));
+            required.forEach((q) => q.classList.toggle('is-bad', bad.includes(q)));
+            $$('.q[data-kind="age"]', form).forEach((q) => q.classList.toggle('is-bad', bad.includes(q)));
+            if (bad.length) {
+                bad[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+                const f = $('input, textarea', bad[0]); if (f) setTimeout(() => f.focus({ preventScroll: true }), 400);
+                showError(`${bad.length} answer${bad.length > 1 ? 's need' : ' needs'} attention. They're marked in red.`);
+                return;
+            }
+
+            // 2. Check sign-in (Google tokens last an hour, so a long session may need a refresh)
+            if (!READY) { showError('This form isn\'t connected yet. Add the setup values in apply.html.'); return; }
+            if (!credential || !tokenFresh()) {
+                if (credential) signOut();
+                card.classList.add('is-flagged');
+                $('#signin').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                showError('Please sign in with Google first' + (user ? ' again (your sign-in expired)' : '') + '. Your answers are saved.', 'auth');
+                return;
+            }
+
+            // 3. Send
+            busy(true);
+            const answers = values();
+            try {
+                const res = await fetch(CONFIG.SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // avoids a CORS preflight Apps Script can't answer
+                    body: JSON.stringify({ credential, answers, elapsed: Math.round((Date.now() - startedAt) / 1000) }),
+                });
+                const out = await res.json();
+                if (out.ok) {
+                    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+                    $('#done-name').textContent = user.given_name || user.name || 'friend';
+                    $('#app').classList.add('is-complete');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    $('#done').focus({ preventScroll: true });
+                    if (window.gtag) gtag('event', 'club_application_submitted');
+                    return;
+                }
+                if (out.error === 'duplicate') showError('This Google account has already applied. To update your application, open a ticket in the Discord.');
+                else if (out.error === 'auth') { signOut(); card.classList.add('is-flagged'); showError('Your Google sign-in couldn\'t be verified. Please sign in again. Your answers are saved.', 'auth'); }
+                else if (out.error === 'too_fast') showError('That was very fast. Please take a moment to review your answers, then submit again.');
+                else showError('Something went wrong on our side. Please try again in a minute, or open a ticket in the Discord.');
+            } catch (err) {
+                showError('Couldn\'t reach the server. Check your connection and try again. Your answers are saved on this device.');
+            } finally {
+                busy(false);
+            }
+        });
+
+        loadDraft();
+        try { if (!tz.value) tz.value = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
+        syncReveals(); progress();
+    })();
+    </script>
+</body>
+</html>
